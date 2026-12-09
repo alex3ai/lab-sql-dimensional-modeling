@@ -1,1 +1,33 @@
-{"arquivos_tocados": ["docs/spec/modelagem.md", "models/schema.sql", "models/dicionario.md", "models/linhagem.md", "scripts/ingest.py", "scripts/hash_db.py", "scripts/gerar_baseline.py", "tests/test_f1.py", "tests/fixtures/mini.tsv", "tests/fixtures/baseline.json", "SOURCES.md", "README.md", "resultado.json", "progresso.log"], "bateria": "11/11 verde", "dataset_linhas": 13054652, "dataset_sha256": "65ef6978a1e7c06679ed38a255d624c8fc79e5116b575714dd02feba62431b4f", "determinismo": "reingestao byte-identica (sha256 igual, 2975223808 bytes)", "fato_titulo_linhas": 13054652, "status": "pronto_para_revisao", "task_id": "20261209_de16_f1_sql"}
+{
+  "arquivos_tocados": [
+    "docs/spec/modelagem.md",
+    "models/schema.sql",
+    "models/dicionario.md",
+    "models/linhagem.md",
+    "scripts/ingest.py",
+    "scripts/hash_db.py",
+    "scripts/gerar_baseline.py",
+    "tests/test_f1.py",
+    "tests/fixtures/mini.tsv",
+    "tests/fixtures/baseline.json",
+    "SOURCES.md",
+    "README.md",
+    "resultado.json",
+    "progresso.log"
+  ],
+  "bateria": "11/11 verde",
+  "dataset_linhas": 13054652,
+  "dataset_sha256": "65ef6978a1e7c06679ed38a255d624c8fc79e5116b575714dd02feba62431b4f",
+  "determinismo": "reingestao byte-identica (sha256 igual, 2975223808 bytes)",
+  "fato_titulo_linhas": 13054652,
+  "status": "pronto_para_revisao",
+  "task_id": "20261209_de16_f1_sql",
+  "validacao_f2": {
+    "baseline_ok": true,
+    "bateria": "11/11",
+    "fato_linhas": 13054652,
+    "orfaos_fk": 0,
+    "sha256_banco": "47ff24f4db59cfca3d16ceacb620ce0c1224763d01c5caee639a94806ac84df7",
+    "sha256_dataset": "65ef6978a1e7c06679ed38a255d624c8fc79e5116b575714dd02feba62431b4f"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "linhas_dim_ano": 153,
+  "linhas_dim_genero": 28,
+  "linhas_dim_tipo": 11,
+  "linhas_dim_titulo": 13054652,
+  "linhas_fato": 13054652,
+  "linhas_ponte": 20322435,
+  "orfaos_fk": 0,
+  "sem_ano": 1491790,
+  "sha256_banco": "47ff24f4db59cfca3d16ceacb620ce0c1224763d01c5caee639a94806ac84df7",
+  "sha256_dataset": "65ef6978a1e7c06679ed38a255d624c8fc79e5116b575714dd02feba62431b4f",
+  "tempo_ingestao_s": null,
+  "testes_total": 11,
+  "testes_verdes": 11,
+  "top_decadas": [
+    [
+      2010,
+      4011265
+    ],
+    [
+      2020,
+      3259376
+    ],
+    [
+      2000,
+      1717862
+    ],
+    [
+      1990,
+      822806
+    ],
+    [
+      1980,
+      522605
+    ]
+  ],
+  "top_generos": [
+    [
+      "Drama",
+      3616110
+    ],
+    [
+      "Comedy",
+      2502798
+    ],
+    [
+      "Talk-Show",
+      1612629
+    ],
+    [
+      "News",
+      1398529
+    ],
+    [
+      "Short",
+      1381366
+    ],
+    [
+      "Documentary",
+      1238572
+    ],
+    [
+      "Romance",
+      1190680
+    ],
+    [
+      "Family",
+      935323
+    ]
+  ],
+  "top_tipos": [
+    [
+      "tvEpisode",
+      10112766
+    ],
+    [
+      "short",
+      1174508
+    ],
+    [
+      "movie",
+      763174
+    ],
+    [
+      "video",
+      334654
+    ],
+    [
+      "tvSeries",
+      310111
+    ],
+    [
+      "tvMovie",
+      157403
+    ],
+    [
+      "tvMiniSeries",
+      74905
+    ],
+    [
+      "tvSpecial",
+      63504
+    ]
+  ]
+}

@@ -7,10 +7,12 @@ para o subprocesso de verificacao (hash).
 """
 import csv
 import gzip
+import json
 import os
 import sqlite3
 import subprocess
 import sys
+import time
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_PADRAO = os.path.join(BASE, "data", "raw", "title.basics.tsv.gz")
@@ -151,7 +153,16 @@ def main(argv):
     ap.add_argument("--db", default=DB_PADRAO)
     ap.add_argument("--schema", default=SCHEMA_PADRAO)
     args = ap.parse_args(argv)
+    t0 = time.time()
     cont = carregar(args.raw, args.db, args.schema)
+    dur = time.time() - t0
+    meta = {"duracao_s": round(dur, 1), "linhas_fonte": cont["linhas_fonte"],
+            "data": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    with open(os.path.join(os.path.dirname(os.path.abspath(args.db)), "ingest_meta.json"),
+              "w", encoding="utf-8", newline="") as fh:
+        json.dump(meta, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    print("duracao_s=%.1f" % dur)
     hashes = hash_via_subprocesso(args.db, os.path.join(BASE, "scripts"))
     print("linhas_fonte=%d" % cont["linhas_fonte"])
     for tab in sorted(hashes):
