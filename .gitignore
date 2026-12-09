@@ -1,0 +1,6 @@
+# Artefatos de dados (grandes/reproduziveis) - nao versionar
+data/
+*.db
+*.log
+__pycache__/
+

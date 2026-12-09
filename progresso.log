@@ -1,0 +1,3 @@
+[2026-12-09] F1 iniciada: repo criado, dataset baixado e verificado (SHA256 ok, 13054652 linhas), spec/models/ingest/tests escritos, ingestao em execucao.
+[2026-12-09] Correcao QUOTE_NONE (aspas em titulos quebravam parse csv); bateria de fixtures 5/5 verde; ingestao completa relancada.
+[2026-12-09] Ingestao OK: 13054652 linhas, 6 tabelas com hashes. Baseline travado. Bateria 11/11 verde. Reingestao byte-identica (mesmo SHA256/bytes). Pronto para revisao.

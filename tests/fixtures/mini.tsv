@@ -1,0 +1,7 @@
+tconst	titleType	primaryTitle	originalTitle	isAdult	startYear	endYear	runtimeMinutes	genres
+tt0000001	movie	Filme Um	Filme Um	0	1994	\N	142	Drama,Romance
+tt0000002	short	Curta Dois	Curta Dois	0	2020	\N	15	Comedy
+tt0000003	tvSeries	Serie Tres	Serie Tres	0	\N	\N	\N	\N
+tt0000004	movie	Filme Quatro	Filme Quatro Original	1	2001	2005	90	Action,Thriller
+tt0000005	documentary	Doc Cinco	Doc Cinco	0	2010	\N	\N	Documentary
+tt0000006	movie	Filme Seis	Filme Seis	0	1994	\N	100	Drama
