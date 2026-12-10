@@ -5,114 +5,188 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DE-16 F1 — Painel executivo (offline)</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;max-width:960px;margin:auto;padding:16px;color:#111;background:#fff}
-.kpis{display:flex;flex-wrap:wrap;gap:12px}
-.card{border:1px solid #ccc;border-radius:10px;padding:12px;min-width:150px;flex:1}
-.card b{font-size:1.3em}
-section{margin-top:28px}
-pre{background:#f6f8fa;padding:12px;overflow:auto}
-@media print{body{max-width:100%%} .noprint{display:none}}
+body{font-family:system-ui,-apple-system,Arial,sans-serif;max-width:1000px;margin:0 auto;padding:0 16px 32px;color:#1f2328;background:#fff}
+header.top{background:#0d1117;color:#fff;margin:0 -16px;padding:20px 16px}
+header.top h1{font-size:1.4em;margin:0 0 4px 0}
+header.top p{margin:2px 0;font-size:0.9em;color:#c9d1d9}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.card{border:1px solid #d0d7de;border-radius:10px;padding:12px 14px;min-width:140px;flex:1;background:#f6f8fa}
+.card .rotulo{font-size:0.78em;color:#57606a;text-transform:uppercase;letter-spacing:.04em}
+.card .valor{font-size:1.5em;font-weight:700}
+.card .sub{font-size:0.8em;color:#57606a}
+.cartao{border:1px solid #d0d7de;border-radius:10px;padding:14px;margin-top:20px}
+.cartao h2{font-size:1.05em;margin:0 0 8px 0}
+table{border-collapse:collapse;width:100%;font-size:0.9em}
+th,td{border:1px solid #d0d7de;padding:6px 10px;text-align:left}
+th{background:#f6f8fa}
+footer{margin-top:28px;border-top:1px solid #d0d7de;padding-top:12px;font-size:0.85em;color:#333}
+footer code{font-size:0.95em}
+@media print{body{max-width:100%} .noprint{display:none} .cartao{break-inside:avoid}}
 </style>
 </head>
 <body>
-<h1>DE-16 F1 — Painel executivo (100%% offline)</h1>
+<header class="top">
+<h1>DE-16 F1 — Painel executivo</h1>
+<p>Star schema sobre snapshot IMDb title.basics &middot; gerado por scripts/gerar_painel.py</p>
+<p>Data: 2026-12-09 &middot; Commit: 00e2e9f &middot; Bateria: 11/11</p>
+</header>
 <div class="kpis">
-<div class="card"><div>Fato (titulos)</div><b>13.054.652</b></div>
-<div class="card"><div>Bateria</div><b>11/11</b></div>
-<div class="card"><div>Sem ano (NULL)</div><b>1.491.790</b></div>
-<div class="card"><div>Orfaos FK</div><b>0</b></div>
+<div class="card"><div class="rotulo">Fato</div><div class="valor">13.054.652</div><div class="sub">titulos distintos</div></div>
+<div class="card"><div class="rotulo">Dimensoes</div><div class="valor">4 + ponte</div><div class="sub">titulo, ano, tipo, genero</div></div>
+<div class="card"><div class="rotulo">Ponte genero</div><div class="valor">20.322.435</div><div class="sub">associacoes titulo-genero</div></div>
+<div class="card"><div class="rotulo">Bateria</div><div class="valor">11/11</div><div class="sub">testes verdes</div></div>
+<div class="card"><div class="rotulo">Orfaos FK</div><div class="valor">0</div><div class="sub">esperado zero</div></div>
+<div class="card"><div class="rotulo">SHA dataset</div><div class="valor">65ef6978a1e7&hellip;</div><div class="sub">ver rodapé para o completo</div></div>
 </div>
-<section><h2>Distribuicao</h2>
-<svg viewBox="0 0 640 200" role="img" aria-label="Top decadas por titulos">
-<text x="10" y="22" font-size="15" font-weight="bold">Top decadas por titulos</text>
-<text x="10" y="44" font-size="12">2010</text>
-<rect x="170" y="32" width="380" height="16" fill="#1f6feb"/>
-<text x="560" y="44" font-size="12">4.011.265</text>
-<text x="10" y="74" font-size="12">2020</text>
-<rect x="170" y="62" width="308" height="16" fill="#1f6feb"/>
-<text x="488" y="74" font-size="12">3.259.376</text>
-<text x="10" y="104" font-size="12">2000</text>
-<rect x="170" y="92" width="162" height="16" fill="#1f6feb"/>
-<text x="342" y="104" font-size="12">1.717.862</text>
-<text x="10" y="134" font-size="12">1990</text>
-<rect x="170" y="122" width="77" height="16" fill="#1f6feb"/>
-<text x="257" y="134" font-size="12">822.806</text>
-<text x="10" y="164" font-size="12">1980</text>
-<rect x="170" y="152" width="49" height="16" fill="#1f6feb"/>
-<text x="229" y="164" font-size="12">522.605</text>
+<section class="cartao"><h2>Top décadas por títulos</h2><svg viewBox="0 0 640 242" role="img" aria-label="Titulos por decada">
+<text x="10" y="24" font-size="15" font-weight="bold" fill="#111">Titulos por decada</text>
+<text x="630" y="24" font-size="11" fill="#57606a" text-anchor="end">titulos</text>
+<line x1="170" y1="36" x2="170" y2="220" stroke="#d0d7de"/>
+<text x="170" y="234" font-size="10" fill="#57606a" text-anchor="middle">0</text>
+<line x1="281" y1="36" x2="281" y2="220" stroke="#d0d7de"/>
+<text x="281" y="234" font-size="10" fill="#57606a" text-anchor="middle">1,0M</text>
+<line x1="392" y1="36" x2="392" y2="220" stroke="#d0d7de"/>
+<text x="392" y="234" font-size="10" fill="#57606a" text-anchor="middle">2,0M</text>
+<line x1="503" y1="36" x2="503" y2="220" stroke="#d0d7de"/>
+<text x="503" y="234" font-size="10" fill="#57606a" text-anchor="middle">3,0M</text>
+<line x1="615" y1="36" x2="615" y2="220" stroke="#d0d7de"/>
+<text x="615" y="234" font-size="10" fill="#57606a" text-anchor="middle">4,0M</text>
+<text x="160" y="56" font-size="12" fill="#111" text-anchor="end">2010</text>
+<rect x="170" y="43" width="445" height="18" rx="3" fill="#1f6feb"/>
+<text x="621" y="56" font-size="12" fill="#111">4.011.265</text>
+<text x="160" y="90" font-size="12" fill="#111" text-anchor="end">2020</text>
+<rect x="170" y="77" width="361" height="18" rx="3" fill="#1f6feb"/>
+<text x="537" y="90" font-size="12" fill="#111">3.259.376</text>
+<text x="160" y="124" font-size="12" fill="#111" text-anchor="end">2000</text>
+<rect x="170" y="111" width="190" height="18" rx="3" fill="#1f6feb"/>
+<text x="366" y="124" font-size="12" fill="#111">1.717.862</text>
+<text x="160" y="158" font-size="12" fill="#111" text-anchor="end">1990</text>
+<rect x="170" y="145" width="91" height="18" rx="3" fill="#1f6feb"/>
+<text x="267" y="158" font-size="12" fill="#111">822.806</text>
+<text x="160" y="192" font-size="12" fill="#111" text-anchor="end">1980</text>
+<rect x="170" y="179" width="57" height="18" rx="3" fill="#1f6feb"/>
+<text x="233" y="192" font-size="12" fill="#111">522.605</text>
+</svg></section>
+<section class="cartao"><h2>Top tipos por títulos</h2><svg viewBox="0 0 640 344" role="img" aria-label="Titulos por tipo (top 8)">
+<text x="10" y="24" font-size="15" font-weight="bold" fill="#111">Titulos por tipo (top 8)</text>
+<text x="630" y="24" font-size="11" fill="#57606a" text-anchor="end">titulos</text>
+<line x1="170" y1="36" x2="170" y2="322" stroke="#d0d7de"/>
+<text x="170" y="336" font-size="10" fill="#57606a" text-anchor="middle">0</text>
+<line x1="281" y1="36" x2="281" y2="322" stroke="#d0d7de"/>
+<text x="281" y="336" font-size="10" fill="#57606a" text-anchor="middle">2,5M</text>
+<line x1="392" y1="36" x2="392" y2="322" stroke="#d0d7de"/>
+<text x="392" y="336" font-size="10" fill="#57606a" text-anchor="middle">5,1M</text>
+<line x1="503" y1="36" x2="503" y2="322" stroke="#d0d7de"/>
+<text x="503" y="336" font-size="10" fill="#57606a" text-anchor="middle">7,6M</text>
+<line x1="615" y1="36" x2="615" y2="322" stroke="#d0d7de"/>
+<text x="615" y="336" font-size="10" fill="#57606a" text-anchor="middle">10,1M</text>
+<text x="160" y="56" font-size="12" fill="#111" text-anchor="end">tvEpisode</text>
+<rect x="170" y="43" width="445" height="18" rx="3" fill="#1f6feb"/>
+<text x="621" y="56" font-size="12" fill="#111">10.112.766</text>
+<text x="160" y="90" font-size="12" fill="#111" text-anchor="end">short</text>
+<rect x="170" y="77" width="51" height="18" rx="3" fill="#1f6feb"/>
+<text x="227" y="90" font-size="12" fill="#111">1.174.508</text>
+<text x="160" y="124" font-size="12" fill="#111" text-anchor="end">movie</text>
+<rect x="170" y="111" width="33" height="18" rx="3" fill="#1f6feb"/>
+<text x="209" y="124" font-size="12" fill="#111">763.174</text>
+<text x="160" y="158" font-size="12" fill="#111" text-anchor="end">video</text>
+<rect x="170" y="145" width="14" height="18" rx="3" fill="#1f6feb"/>
+<text x="190" y="158" font-size="12" fill="#111">334.654</text>
+<text x="160" y="192" font-size="12" fill="#111" text-anchor="end">tvSeries</text>
+<rect x="170" y="179" width="13" height="18" rx="3" fill="#1f6feb"/>
+<text x="189" y="192" font-size="12" fill="#111">310.111</text>
+<text x="160" y="226" font-size="12" fill="#111" text-anchor="end">tvMovie</text>
+<rect x="170" y="213" width="6" height="18" rx="3" fill="#1f6feb"/>
+<text x="182" y="226" font-size="12" fill="#111">157.403</text>
+<text x="160" y="260" font-size="12" fill="#111" text-anchor="end">tvMiniSeries</text>
+<rect x="170" y="247" width="3" height="18" rx="3" fill="#1f6feb"/>
+<text x="179" y="260" font-size="12" fill="#111">74.905</text>
+<text x="160" y="294" font-size="12" fill="#111" text-anchor="end">tvSpecial</text>
+<rect x="170" y="281" width="3" height="18" rx="3" fill="#1f6feb"/>
+<text x="179" y="294" font-size="12" fill="#111">63.504</text>
+</svg></section>
+<section class="cartao"><h2>Top gêneros por ocorrências</h2><svg viewBox="0 0 640 344" role="img" aria-label="Titulos por genero (top 8)">
+<text x="10" y="24" font-size="15" font-weight="bold" fill="#111">Titulos por genero (top 8)</text>
+<text x="630" y="24" font-size="11" fill="#57606a" text-anchor="end">ocorrencias</text>
+<line x1="170" y1="36" x2="170" y2="322" stroke="#d0d7de"/>
+<text x="170" y="336" font-size="10" fill="#57606a" text-anchor="middle">0</text>
+<line x1="281" y1="36" x2="281" y2="322" stroke="#d0d7de"/>
+<text x="281" y="336" font-size="10" fill="#57606a" text-anchor="middle">904k</text>
+<line x1="392" y1="36" x2="392" y2="322" stroke="#d0d7de"/>
+<text x="392" y="336" font-size="10" fill="#57606a" text-anchor="middle">1,8M</text>
+<line x1="503" y1="36" x2="503" y2="322" stroke="#d0d7de"/>
+<text x="503" y="336" font-size="10" fill="#57606a" text-anchor="middle">2,7M</text>
+<line x1="615" y1="36" x2="615" y2="322" stroke="#d0d7de"/>
+<text x="615" y="336" font-size="10" fill="#57606a" text-anchor="middle">3,6M</text>
+<text x="160" y="56" font-size="12" fill="#111" text-anchor="end">Drama</text>
+<rect x="170" y="43" width="445" height="18" rx="3" fill="#1f6feb"/>
+<text x="621" y="56" font-size="12" fill="#111">3.616.110</text>
+<text x="160" y="90" font-size="12" fill="#111" text-anchor="end">Comedy</text>
+<rect x="170" y="77" width="307" height="18" rx="3" fill="#1f6feb"/>
+<text x="483" y="90" font-size="12" fill="#111">2.502.798</text>
+<text x="160" y="124" font-size="12" fill="#111" text-anchor="end">Talk-Show</text>
+<rect x="170" y="111" width="198" height="18" rx="3" fill="#1f6feb"/>
+<text x="374" y="124" font-size="12" fill="#111">1.612.629</text>
+<text x="160" y="158" font-size="12" fill="#111" text-anchor="end">News</text>
+<rect x="170" y="145" width="172" height="18" rx="3" fill="#1f6feb"/>
+<text x="348" y="158" font-size="12" fill="#111">1.398.529</text>
+<text x="160" y="192" font-size="12" fill="#111" text-anchor="end">Short</text>
+<rect x="170" y="179" width="169" height="18" rx="3" fill="#1f6feb"/>
+<text x="345" y="192" font-size="12" fill="#111">1.381.366</text>
+<text x="160" y="226" font-size="12" fill="#111" text-anchor="end">Documentary</text>
+<rect x="170" y="213" width="152" height="18" rx="3" fill="#1f6feb"/>
+<text x="328" y="226" font-size="12" fill="#111">1.238.572</text>
+<text x="160" y="260" font-size="12" fill="#111" text-anchor="end">Romance</text>
+<rect x="170" y="247" width="146" height="18" rx="3" fill="#1f6feb"/>
+<text x="322" y="260" font-size="12" fill="#111">1.190.680</text>
+<text x="160" y="294" font-size="12" fill="#111" text-anchor="end">Family</text>
+<rect x="170" y="281" width="115" height="18" rx="3" fill="#1f6feb"/>
+<text x="291" y="294" font-size="12" fill="#111">935.323</text>
+</svg></section>
+<section class="cartao"><h2>Qualidade por teste</h2><table><thead><tr><th>Teste</th><th>Propriedade verificada</th><th>Resultado</th></tr></thead><tbody>
+<tr><td><code>test_01_row_count_fact</code></td><td>Contagem da fato igual ao baseline travado</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
+<tr><td><code>test_02_dim_counts</code></td><td>Contagens das dimensoes conferem</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
+<tr><td><code>test_03_pk_unicidade</code></td><td>Chaves primarias unicas, sem duplicatas</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
+<tr><td><code>test_04_not_null</code></td><td>Campos obrigatorios sem NULL</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
+<tr><td><code>test_05_fk_integridade</code></td><td>Zero orfaos nas chaves estrangeiras</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
+<tr><td><code>test_06_reconciliacao_baseline</code></td><td>Agregados conferem com o baseline</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
+<tr><td><code>test_07_schema_change_negativo</code></td><td>Linha fora do schema e rejeitada</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
+<tr><td><code>test_08_determinismo</code></td><td>Reingestao produz os mesmos hashes</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
+<tr><td><code>test_09_fixture_ponte</code></td><td>Ponte e qtd_generos corretos na fixture</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
+<tr><td><code>test_10_fixture_nulos</code></td><td>NULL e ausencia de ponte tratados na fixture</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
+<tr><td><code>test_11_aspas_preservadas</code></td><td>Aspas em titulos preservadas verbatim</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
+</tbody></table></section>
+<section class="cartao"><h2>Linhagem e proveniência</h2><svg viewBox="0 0 640 96" role="img" aria-label="Fluxo de linhagem">
+<rect x="10" y="14" width="108" height="68" rx="8" fill="#ddf4ff" stroke="#1f6feb"/>
+<text x="64" y="42" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">IMDb title.basics</text>
+<text x="64" y="62" font-size="10" text-anchor="middle" fill="#57606a">13,05M linhas</text>
+<line x1="118" y1="48" x2="132" y2="48" stroke="#1f6feb" stroke-width="2"/>
+<polygon points="132,42 126,48 132,54" fill="#1f6feb"/>
+<rect x="132" y="14" width="108" height="68" rx="8" fill="#ddf4ff" stroke="#1f6feb"/>
+<text x="186" y="42" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">ingest.py</text>
+<text x="186" y="62" font-size="10" text-anchor="middle" fill="#57606a">deterministica</text>
+<line x1="240" y1="48" x2="254" y2="48" stroke="#1f6feb" stroke-width="2"/>
+<polygon points="254,42 248,48 254,54" fill="#1f6feb"/>
+<rect x="254" y="14" width="108" height="68" rx="8" fill="#ddf4ff" stroke="#1f6feb"/>
+<text x="308" y="42" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">analytics.db</text>
+<text x="308" y="62" font-size="10" text-anchor="middle" fill="#57606a">6 tabelas</text>
+<line x1="362" y1="48" x2="376" y2="48" stroke="#1f6feb" stroke-width="2"/>
+<polygon points="376,42 370,48 376,54" fill="#1f6feb"/>
+<rect x="376" y="14" width="108" height="68" rx="8" fill="#ddf4ff" stroke="#1f6feb"/>
+<text x="430" y="42" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">bateria</text>
+<text x="430" y="62" font-size="10" text-anchor="middle" fill="#57606a">11 testes</text>
+<line x1="484" y1="48" x2="498" y2="48" stroke="#1f6feb" stroke-width="2"/>
+<polygon points="498,42 492,48 498,54" fill="#1f6feb"/>
+<rect x="498" y="14" width="108" height="68" rx="8" fill="#ddf4ff" stroke="#1f6feb"/>
+<text x="552" y="42" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">painel.html</text>
+<text x="552" y="62" font-size="10" text-anchor="middle" fill="#57606a">offline</text>
 </svg>
-<svg viewBox="0 0 640 290" role="img" aria-label="Top tipos por titulos">
-<text x="10" y="22" font-size="15" font-weight="bold">Top tipos por titulos</text>
-<text x="10" y="44" font-size="12">tvEpisode</text>
-<rect x="170" y="32" width="380" height="16" fill="#1f6feb"/>
-<text x="560" y="44" font-size="12">10.112.766</text>
-<text x="10" y="74" font-size="12">short</text>
-<rect x="170" y="62" width="44" height="16" fill="#1f6feb"/>
-<text x="224" y="74" font-size="12">1.174.508</text>
-<text x="10" y="104" font-size="12">movie</text>
-<rect x="170" y="92" width="28" height="16" fill="#1f6feb"/>
-<text x="208" y="104" font-size="12">763.174</text>
-<text x="10" y="134" font-size="12">video</text>
-<rect x="170" y="122" width="12" height="16" fill="#1f6feb"/>
-<text x="192" y="134" font-size="12">334.654</text>
-<text x="10" y="164" font-size="12">tvSeries</text>
-<rect x="170" y="152" width="11" height="16" fill="#1f6feb"/>
-<text x="191" y="164" font-size="12">310.111</text>
-<text x="10" y="194" font-size="12">tvMovie</text>
-<rect x="170" y="182" width="5" height="16" fill="#1f6feb"/>
-<text x="185" y="194" font-size="12">157.403</text>
-<text x="10" y="224" font-size="12">tvMiniSeries</text>
-<rect x="170" y="212" width="2" height="16" fill="#1f6feb"/>
-<text x="182" y="224" font-size="12">74.905</text>
-<text x="10" y="254" font-size="12">tvSpecial</text>
-<rect x="170" y="242" width="2" height="16" fill="#1f6feb"/>
-<text x="182" y="254" font-size="12">63.504</text>
-</svg>
-</section>
-<section><h2>Qualidade</h2>
-<svg viewBox="0 0 640 144" role="img" aria-label="Matriz de qualidade por teste">
-<text x="10" y="22" font-size="15" font-weight="bold">Matriz de qualidade por teste (verde=passou)</text>
-<rect x="10" y="36" width="96" height="44" rx="6" fill="#1a7f37"/>
-<text x="58" y="54" font-size="11" fill="white" text-anchor="middle">test_01_row_count_fact</text>
-<text x="58" y="70" font-size="11" font-weight="bold" fill="white" text-anchor="middle">OK</text>
-<rect x="114" y="36" width="96" height="44" rx="6" fill="#1a7f37"/>
-<text x="162" y="54" font-size="11" fill="white" text-anchor="middle">test_02_dim_counts</text>
-<text x="162" y="70" font-size="11" font-weight="bold" fill="white" text-anchor="middle">OK</text>
-<rect x="218" y="36" width="96" height="44" rx="6" fill="#1a7f37"/>
-<text x="266" y="54" font-size="11" fill="white" text-anchor="middle">test_03_pk_unicidade</text>
-<text x="266" y="70" font-size="11" font-weight="bold" fill="white" text-anchor="middle">OK</text>
-<rect x="322" y="36" width="96" height="44" rx="6" fill="#1a7f37"/>
-<text x="370" y="54" font-size="11" fill="white" text-anchor="middle">test_04_not_null</text>
-<text x="370" y="70" font-size="11" font-weight="bold" fill="white" text-anchor="middle">OK</text>
-<rect x="426" y="36" width="96" height="44" rx="6" fill="#1a7f37"/>
-<text x="474" y="54" font-size="11" fill="white" text-anchor="middle">test_05_fk_integridade</text>
-<text x="474" y="70" font-size="11" font-weight="bold" fill="white" text-anchor="middle">OK</text>
-<rect x="530" y="36" width="96" height="44" rx="6" fill="#1a7f37"/>
-<text x="578" y="54" font-size="11" fill="white" text-anchor="middle">test_06_reconciliacao_baseline</text>
-<text x="578" y="70" font-size="11" font-weight="bold" fill="white" text-anchor="middle">OK</text>
-<rect x="10" y="88" width="96" height="44" rx="6" fill="#1a7f37"/>
-<text x="58" y="106" font-size="11" fill="white" text-anchor="middle">test_07_schema_change_negativo</text>
-<text x="58" y="122" font-size="11" font-weight="bold" fill="white" text-anchor="middle">OK</text>
-<rect x="114" y="88" width="96" height="44" rx="6" fill="#1a7f37"/>
-<text x="162" y="106" font-size="11" fill="white" text-anchor="middle">test_08_determinismo</text>
-<text x="162" y="122" font-size="11" font-weight="bold" fill="white" text-anchor="middle">OK</text>
-<rect x="218" y="88" width="96" height="44" rx="6" fill="#1a7f37"/>
-<text x="266" y="106" font-size="11" fill="white" text-anchor="middle">test_09_fixture_ponte</text>
-<text x="266" y="122" font-size="11" font-weight="bold" fill="white" text-anchor="middle">OK</text>
-<rect x="322" y="88" width="96" height="44" rx="6" fill="#1a7f37"/>
-<text x="370" y="106" font-size="11" fill="white" text-anchor="middle">test_10_fixture_nulos</text>
-<text x="370" y="122" font-size="11" font-weight="bold" fill="white" text-anchor="middle">OK</text>
-<rect x="426" y="88" width="96" height="44" rx="6" fill="#1a7f37"/>
-<text x="474" y="106" font-size="11" fill="white" text-anchor="middle">test_11_aspas_preservadas</text>
-<text x="474" y="122" font-size="11" font-weight="bold" fill="white" text-anchor="middle">OK</text>
-</svg>
-</section>
-<section><h2>Linhagem e proveniencia</h2>
-<p>IMDb title.basics (SHA256 65ef6978a1e7c06679ed38a255d624c8fc79e5116b575714dd02feba62431b4f) &rarr; ingest.py deterministica &rarr; analytics.db (SHA256 47ff24f4db59cfca3d16ceacb620ce0c1224763d01c5caee639a94806ac84df7) &rarr; bateria unittest (11 testes) &rarr; este painel. Baseline travado em <code>tests/fixtures/baseline.json</code>.</p>
-</section>
+<p>IMDb title.basics (SHA256 <code>65ef6978a1e7c06679ed38a255d624c8fc79e5116b575714dd02feba62431b4f</code>) &rarr; ingest.py determinística &rarr; analytics.db (SHA256 <code>47ff24f4db59cfca3d16ceacb620ce0c1224763d01c5caee639a94806ac84df7</code>) &rarr; bateria unittest (11 testes) &rarr; este painel. Baseline travado em <code>tests/fixtures/baseline.json</code>.</p></section>
 <footer><h2>Auditoria</h2>
-<p>Dataset: <code>65ef6978a1e7c06679ed38a255d624c8fc79e5116b575714dd02feba62431b4f</code> | Banco: <code>47ff24f4db59cfca3d16ceacb620ce0c1224763d01c5caee639a94806ac84df7</code> | Commit: <code>e16c5f9</code> | Reproduzir: <code>uv run --no-project python scripts/ingest.py &amp;&amp; uv run --no-project python -m unittest tests.test_f1</code></p>
-<p class="noprint">Arquivo unico, sem rede. Para imprimir use Ctrl+P.</p>
+<p>Dataset SHA256: <code>65ef6978a1e7c06679ed38a255d624c8fc79e5116b575714dd02feba62431b4f</code></p>
+<p>Banco SHA256: <code>47ff24f4db59cfca3d16ceacb620ce0c1224763d01c5caee639a94806ac84df7</code></p>
+<p>Commit: <code>00e2e9f</code> &middot; Reproduzir: <code>uv run --no-project python scripts/ingest.py &amp;&amp; uv run --no-project python -m unittest tests.test_f1 &amp;&amp; uv run --no-project python painel/gerar_painel.py</code></p>
+<p class="noprint">Arquivo único, sem rede. Para imprimir use Ctrl+P.</p>
 </footer>
 </body>
 </html>

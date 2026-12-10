@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""DE-16 F2 — painel executivo offline (stdlib only, sem rede).
+"""DE-16 F2-PRO — painel executivo offline (stdlib only, sem rede).
 
 Le: data/processed/analytics.db, tests/fixtures/baseline.json,
 resultado.json, data/processed/ingest_meta.json.
 Escreve: painel/metricas.json, painel/resumo.md, painel/dashboard.html
 (arquivo unico, SVG inline, sem CDN/fontes externas).
-Nao imprime linhas de dados; so totais e hashes.
+Nenhuma linha de dados e impressa; apenas totais e hashes.
 """
 import hashlib
 import json
@@ -23,8 +23,38 @@ RESULTADO = os.path.join(BASE, "resultado.json")
 PAINEL = os.path.join(BASE, "painel")
 RAW = os.path.join(BASE, "data", "raw", "title.basics.tsv.gz")
 
+PROPRIEDADES = {
+    "test_01_row_count_fact": "Contagem da fato igual ao baseline travado",
+    "test_02_dim_counts": "Contagens das dimensoes conferem",
+    "test_03_pk_unicidade": "Chaves primarias unicas, sem duplicatas",
+    "test_04_not_null": "Campos obrigatorios sem NULL",
+    "test_05_fk_integridade": "Zero orfaos nas chaves estrangeiras",
+    "test_06_reconciliacao_baseline": "Agregados conferem com o baseline",
+    "test_07_schema_change_negativo": "Linha fora do schema e rejeitada",
+    "test_08_determinismo": "Reingestao produz os mesmos hashes",
+    "test_09_fixture_ponte": "Ponte e qtd_generos corretos na fixture",
+    "test_10_fixture_nulos": "NULL e ausencia de ponte tratados na fixture",
+    "test_11_aspas_preservadas": "Aspas em titulos preservadas verbatim",
+}
 
-def sha_arquivo(caminho,rotulo):
+
+def compacto(n):
+    if n >= 1000000:
+        v = n / 1000000.0
+        t = ("%.1f" % v).replace(".", ",")
+        return t + "M"
+    if n >= 1000:
+        v = n / 1000.0
+        t = ("%.0f" % v)
+        return t + "k"
+    return str(n)
+
+
+def pontos(n):
+    return f"{n:,}".replace(",", ".")
+
+
+def sha_arquivo(caminho):
     h = hashlib.sha256()
     with open(caminho, "rb") as fh:
         while True:
@@ -35,38 +65,58 @@ def sha_arquivo(caminho,rotulo):
     return h.hexdigest()
 
 
-def barras_horizontais(titulo, pares, unidade=""):
-    larg = 560
-    alt_linha = 30
-    h = 40 + len(pares) * alt_linha + 10
-    mx = max(v for _, v in pares) or 1
+def barras(titulo, pares, unidade):
+    larg_total, alt_linha = 640, 34
+    x0, x1 = 170, 615
+    h = 46 + len(pares) * alt_linha + 26
+    mx = max((v for _, v in pares), default=0) or 1
     s = ['<svg viewBox="0 0 640 %d" role="img" aria-label="%s">' % (h, titulo)]
-    s.append('<text x="10" y="22" font-size="15" font-weight="bold">%s</text>' % titulo)
-    y = 40
+    s.append('<text x="10" y="24" font-size="15" font-weight="bold" fill="#111">%s</text>' % titulo)
+    s.append('<text x="630" y="24" font-size="11" fill="#57606a" text-anchor="end">%s</text>' % unidade)
+    for i in range(5):
+        f = i / 4.0
+        x = x0 + f * (x1 - x0)
+        v = mx * f
+        s.append('<line x1="%d" y1="36" x2="%d" y2="%d" stroke="#d0d7de"/>' % (x, x, h - 22))
+        s.append('<text x="%d" y="%d" font-size="10" fill="#57606a" text-anchor="middle">%s</text>' % (x, h - 8, compacto(int(v))))
+    y = 52
     for rot, val in pares:
-        w = max(2, int(val / mx * (larg - 180)))
-        s.append('<text x="10" y="%d" font-size="12">%s</text>' % (y + 4, rot))
-        s.append('<rect x="170" y="%d" width="%d" height="16" fill="#1f6feb"/>' % (y - 8, w))
-        s.append('<text x="%d" y="%d" font-size="12">%s%s</text>' % (180 + w, y + 4, f"{val:,}".replace(",", "."), unidade))
+        w = max(3, int(val / mx * (x1 - x0)))
+        s.append('<text x="160" y="%d" font-size="12" fill="#111" text-anchor="end">%s</text>' % (y + 4, rot))
+        s.append('<rect x="%d" y="%d" width="%d" height="18" rx="3" fill="#1f6feb"/>' % (x0, y - 9, w))
+        s.append('<text x="%d" y="%d" font-size="12" fill="#111">%s</text>' % (x0 + w + 6, y + 4, pontos(val)))
         y += alt_linha
     s.append("</svg>")
     return "\n".join(s)
 
 
-def matriz_testes(resultados):
-    n = len(resultados)
-    cols = 6
-    cw, chh, gap = 96, 44, 8
-    h = 40 + ((n + cols - 1) // cols) * (chh + gap)
-    s = ['<svg viewBox="0 0 640 %d" role="img" aria-label="Matriz de qualidade por teste">' % h]
-    s.append('<text x="10" y="22" font-size="15" font-weight="bold">Matriz de qualidade por teste (verde=passou)</text>')
-    for i, (nome, ok) in enumerate(resultados):
-        x = 10 + (i % cols) * (cw + gap)
-        y = 36 + (i // cols) * (chh + gap)
+def tabela_qualidade(resultados):
+    s = ['<table><thead><tr><th>Teste</th><th>Propriedade verificada</th><th>Resultado</th></tr></thead><tbody>']
+    for nome, ok in resultados:
+        prop = PROPRIEDADES.get(nome, "—")
+        marca = "PASSOU" if ok else "FALHOU"
         cor = "#1a7f37" if ok else "#cf222e"
-        s.append('<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="%s"/>' % (x, y, cw, chh, cor))
-        s.append('<text x="%d" y="%d" font-size="11" fill="white" text-anchor="middle">%s</text>' % (x + cw // 2, y + 18, nome))
-        s.append('<text x="%d" y="%d" font-size="11" font-weight="bold" fill="white" text-anchor="middle">%s</text>' % (x + cw // 2, y + 34, "OK" if ok else "FALHOU"))
+        s.append('<tr><td><code>%s</code></td><td>%s</td><td style="color:%s;font-weight:bold">%s</td></tr>' % (nome, prop, cor, marca))
+    s.append("</tbody></table>")
+    return "\n".join(s)
+
+
+def fluxo_linhagem():
+    boxes = [("IMDb title.basics", "13,05M linhas"), ("ingest.py", "deterministica"),
+             ("analytics.db", "6 tabelas"), ("bateria", "11 testes"), ("painel.html", "offline")]
+    n = len(boxes)
+    bw, gap, x0 = 108, 14, 10
+    h = 96
+    s = ['<svg viewBox="0 0 640 %d" role="img" aria-label="Fluxo de linhagem">' % h]
+    x = x0
+    for i, (t, sub) in enumerate(boxes):
+        s.append('<rect x="%d" y="14" width="%d" height="68" rx="8" fill="#ddf4ff" stroke="#1f6feb"/>' % (x, bw))
+        s.append('<text x="%d" y="42" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">%s</text>' % (x + bw // 2, t))
+        s.append('<text x="%d" y="62" font-size="10" text-anchor="middle" fill="#57606a">%s</text>' % (x + bw // 2, sub))
+        if i < n - 1:
+            s.append('<line x1="%d" y1="48" x2="%d" y2="48" stroke="#1f6feb" stroke-width="2"/>' % (x + bw, x + bw + gap))
+            s.append('<polygon points="%d,42 %d,48 %d,54" fill="#1f6feb"/>' % (x + bw + gap, x + bw + gap - 6, x + bw + gap))
+        x += bw + gap
     s.append("</svg>")
     return "\n".join(s)
 
@@ -80,12 +130,12 @@ def main():
         fato = q1("SELECT COUNT(*) FROM fato_titulo")
         dims = {t: q1("SELECT COUNT(*) FROM %s" % t) for t in
                 ("dim_titulo", "dim_ano", "dim_tipo", "dim_genero", "ponte_titulo_genero")}
-        top_dec = con.execute("SELECT d.decada, COUNT(*) n FROM fato_titulo f JOIN dim_ano d ON d.ano=f.ano_lancamento GROUP BY d.decada ORDER BY n DESC LIMIT 5").fetchall()
+        top_dec = con.execute("SELECT d.decada, COUNT(*) n FROM fato_titulo f JOIN dim_ano d ON d.ano = f.ano_lancamento GROUP BY d.decada ORDER BY n DESC LIMIT 5").fetchall()
         top_tip = con.execute("SELECT tipo, COUNT(*) n FROM fato_titulo GROUP BY tipo ORDER BY n DESC LIMIT 8").fetchall()
-        top_gen = con.execute("SELECT g.genero, COUNT(*) n FROM ponte_titulo_genero p JOIN dim_genero g ON g.genero=p.genero GROUP BY g.genero ORDER BY n DESC LIMIT 8").fetchall()
+        top_gen = con.execute("SELECT g.genero, COUNT(*) n FROM ponte_titulo_genero p JOIN dim_genero g ON g.genero = p.genero GROUP BY g.genero ORDER BY n DESC LIMIT 8").fetchall()
         sem_ano = q1("SELECT COUNT(*) FROM fato_titulo WHERE ano_lancamento IS NULL")
-        orf = (q1("SELECT COUNT(*) FROM fato_titulo f LEFT JOIN dim_titulo d ON d.tconst=f.tconst WHERE d.tconst IS NULL")
-               + q1("SELECT COUNT(*) FROM fato_titulo f LEFT JOIN dim_ano d ON d.ano=f.ano_lancamento WHERE f.ano_lancamento IS NOT NULL AND d.ano IS NULL"))
+        orf = (q1("SELECT COUNT(*) FROM fato_titulo f LEFT JOIN dim_titulo d ON d.tconst = f.tconst WHERE d.tconst IS NULL")
+               + q1("SELECT COUNT(*) FROM fato_titulo f LEFT JOIN dim_ano d ON d.ano = f.ano_lancamento WHERE f.ano_lancamento IS NOT NULL AND d.ano IS NULL"))
     finally:
         con.close()
     with open(BASELINE, encoding="utf-8") as fh:
@@ -105,10 +155,8 @@ def main():
             resultados.append((nome, ln.endswith("ok")))
     n_ok = sum(1 for _, v in resultados if v)
     n_tot = len(resultados)
-    sha_ds = sha_arquivo(RAW, "dataset")
-    with open(os.path.join(BASE, "data", "processed", "analytics.db"), "rb") as fh:
-        pass
-    sha_db = sha_arquivo(os.path.join(BASE, "data", "processed", "analytics.db"), "banco")
+    sha_ds = sha_arquivo(RAW)
+    sha_db = sha_arquivo(os.path.join(BASE, "data", "processed", "analytics.db"))
     try:
         with open(META_ING, encoding="utf-8") as fh:
             meta_ing = json.load(fh)
@@ -144,71 +192,82 @@ def main():
         "# Painel executivo — DE-16 F1",
         "",
         "- Fato: **%s** titulos; dims: titulo %s | ano %s | tipo %s | genero %s; ponte %s." % (
-            f"{fato:,}".replace(",", "."), f"{dims['dim_titulo']:,}".replace(",", "."),
-            dims["dim_ano"], dims["dim_tipo"], dims["dim_genero"],
-            f"{dims['ponte_titulo_genero']:,}".replace(",", ".")),
+            pontos(fato), pontos(dims["dim_titulo"]), dims["dim_ano"], dims["dim_tipo"],
+            dims["dim_genero"], pontos(dims["ponte_titulo_genero"])),
         "- Bateria: **%d/%d** verdes; baseline confere: %s; orfaos FK: %d." % (
             n_ok, n_tot, "sim" if ok_base else "NAO", orf),
         "- Dataset SHA256: `%s`; banco SHA256: `%s`." % (sha_ds, sha_db),
-        "- Top decadas: " + ", ".join("%s (%s)" % (d, f"{n:,}".replace(",", ".")) for d, n in top_dec) + ".",
-        "- Sem ano: %s titulos (NULL esperado, documentado)." % f"{sem_ano:,}".replace(",", "."),
-        "- Gerado em UTC por scripts/gerar_painel.py; reproduzir com 1 comando (ver README).",
+        "- Top decadas: " + ", ".join("%s (%s)" % (d, pontos(n)) for d, n in top_dec) + ".",
+        "- Sem ano: %s titulos (NULL esperado, documentado)." % pontos(sem_ano),
+        "- Gerado por scripts/gerar_painel.py; reproduzir com 1 comando (ver README).",
     ]
     with open(os.path.join(PAINEL, "resumo.md"), "w", encoding="utf-8", newline="") as fh:
         fh.write("\n".join(linhas) + "\n")
-    svg1 = barras_horizontais("Top decadas por titulos", [(str(d), n) for d, n in top_dec])
-    svg2 = barras_horizontais("Top tipos por titulos", [(str(t), n) for t, n in top_tip])
-    svg3 = matriz_testes(resultados if resultados else [("bateria", n_ok == n_tot and n_tot > 0)])
-    html = """<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DE-16 F1 — Painel executivo (offline)</title>
-<style>
-body{font-family:system-ui,Arial,sans-serif;max-width:960px;margin:auto;padding:16px;color:#111;background:#fff}
-.kpis{display:flex;flex-wrap:wrap;gap:12px}
-.card{border:1px solid #ccc;border-radius:10px;padding:12px;min-width:150px;flex:1}
-.card b{font-size:1.3em}
-section{margin-top:28px}
-pre{background:#f6f8fa;padding:12px;overflow:auto}
-@media print{body{max-width:100%%} .noprint{display:none}}
-</style>
-</head>
-<body>
-<h1>DE-16 F1 — Painel executivo (100%% offline)</h1>
-<div class="kpis">
-<div class="card"><div>Fato (titulos)</div><b>__FATO__</b></div>
-<div class="card"><div>Bateria</div><b>__BAT__</b></div>
-<div class="card"><div>Sem ano (NULL)</div><b>__SEM_ANO__</b></div>
-<div class="card"><div>Orfaos FK</div><b>__ORF__</b></div>
-</div>
-<section><h2>Distribuicao</h2>
-__SVG1__
-__SVG2__
-</section>
-<section><h2>Qualidade</h2>
-__SVG3__
-</section>
-<section><h2>Linhagem e proveniencia</h2>
-<p>IMDb title.basics (SHA256 __SHADS__) &rarr; ingest.py deterministica &rarr; analytics.db (SHA256 __SHADB__) &rarr; bateria unittest (11 testes) &rarr; este painel. Baseline travado em <code>tests/fixtures/baseline.json</code>.</p>
-</section>
-<footer><h2>Auditoria</h2>
-<p>Dataset: <code>__SHADS__</code> | Banco: <code>__SHADB__</code> | Commit: <code>__COMMIT__</code> | Reproduzir: <code>uv run --no-project python scripts/ingest.py &amp;&amp; uv run --no-project python -m unittest tests.test_f1</code></p>
-<p class="noprint">Arquivo unico, sem rede. Para imprimir use Ctrl+P.</p>
-</footer>
-</body>
-</html>"""
-    def fmt(n):
-        return f"{n:,}".replace(",", ".")
-    html = html.replace("__FATO__", fmt(fato))
-    html = html.replace("__BAT__", "%d/%d" % (n_ok, n_tot))
-    html = html.replace("__SEM_ANO__", fmt(sem_ano))
-    html = html.replace("__ORF__", str(orf))
-    html = html.replace("__SVG1__", svg1).replace("__SVG2__", svg2).replace("__SVG3__", svg3)
-    html = html.replace("__SHADS__", sha_ds).replace("__SHADB__", sha_db).replace("__COMMIT__", commit)
+    svg1 = barras("Titulos por decada", [(str(d), n) for d, n in top_dec], "titulos")
+    svg2 = barras("Titulos por tipo (top 8)", [(str(t), n) for t, n in top_tip], "titulos")
+    svg3 = barras("Titulos por genero (top 8)", [(str(g), n) for g, n in top_gen], "ocorrencias")
+    tab = tabela_qualidade(resultados if resultados else [("bateria", n_ok == n_tot and n_tot > 0)])
+    fluxo = fluxo_linhagem()
+    html = []
+    html.append("<!DOCTYPE html>")
+    html.append('<html lang="pt-BR">')
+    html.append("<head>")
+    html.append('<meta charset="utf-8">')
+    html.append('<meta name="viewport" content="width=device-width, initial-scale=1">')
+    html.append("<title>DE-16 F1 — Painel executivo (offline)</title>")
+    html.append("<style>")
+    html.append("body{font-family:system-ui,-apple-system,Arial,sans-serif;max-width:1000px;margin:0 auto;padding:0 16px 32px;color:#1f2328;background:#fff}")
+    html.append("header.top{background:#0d1117;color:#fff;margin:0 -16px;padding:20px 16px}")
+    html.append("header.top h1{font-size:1.4em;margin:0 0 4px 0}")
+    html.append("header.top p{margin:2px 0;font-size:0.9em;color:#c9d1d9}")
+    html.append(".kpis{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}")
+    html.append(".card{border:1px solid #d0d7de;border-radius:10px;padding:12px 14px;min-width:140px;flex:1;background:#f6f8fa}")
+    html.append(".card .rotulo{font-size:0.78em;color:#57606a;text-transform:uppercase;letter-spacing:.04em}")
+    html.append(".card .valor{font-size:1.5em;font-weight:700}")
+    html.append(".card .sub{font-size:0.8em;color:#57606a}")
+    html.append(".cartao{border:1px solid #d0d7de;border-radius:10px;padding:14px;margin-top:20px}")
+    html.append(".cartao h2{font-size:1.05em;margin:0 0 8px 0}")
+    html.append("table{border-collapse:collapse;width:100%;font-size:0.9em}")
+    html.append("th,td{border:1px solid #d0d7de;padding:6px 10px;text-align:left}")
+    html.append("th{background:#f6f8fa}")
+    html.append("footer{margin-top:28px;border-top:1px solid #d0d7de;padding-top:12px;font-size:0.85em;color:#333}")
+    html.append("footer code{font-size:0.95em}")
+    html.append("@media print{body{max-width:100%} .noprint{display:none} .cartao{break-inside:avoid}}")
+    html.append("</style>")
+    html.append("</head>")
+    html.append("<body>")
+    html.append("<header class=\"top\">")
+    html.append("<h1>DE-16 F1 — Painel executivo</h1>")
+    html.append("<p>Star schema sobre snapshot IMDb title.basics &middot; gerado por scripts/gerar_painel.py</p>")
+    html.append("<p>Data: " + time.strftime("%Y-%m-%d") + " &middot; Commit: " + commit + " &middot; Bateria: " + "%d/%d" % (n_ok, n_tot) + "</p>")
+    html.append("</header>")
+    html.append('<div class="kpis">')
+    def card(rotulo, valor, sub):
+        return '<div class="card"><div class="rotulo">' + rotulo + '</div><div class="valor">' + valor + '</div><div class="sub">' + sub + '</div></div>'
+    html.append(card("Fato", pontos(fato), "titulos distintos"))
+    html.append(card("Dimensoes", "4 + ponte", "titulo, ano, tipo, genero"))
+    html.append(card("Ponte genero", pontos(dims["ponte_titulo_genero"]), "associacoes titulo-genero"))
+    html.append(card("Bateria", "%d/%d" % (n_ok, n_tot), "testes verdes"))
+    html.append(card("Orfaos FK", str(orf), "esperado zero"))
+    html.append(card("SHA dataset", sha_ds[:12] + "&hellip;", "ver rodapé para o completo"))
+    html.append("</div>")
+    html.append('<section class="cartao"><h2>Top décadas por títulos</h2>' + svg1 + "</section>")
+    html.append('<section class="cartao"><h2>Top tipos por títulos</h2>' + svg2 + "</section>")
+    html.append('<section class="cartao"><h2>Top gêneros por ocorrências</h2>' + svg3 + "</section>")
+    html.append('<section class="cartao"><h2>Qualidade por teste</h2>' + tab + "</section>")
+    html.append('<section class="cartao"><h2>Linhagem e proveniência</h2>' + fluxo)
+    html.append("<p>IMDb title.basics (SHA256 <code>" + sha_ds + "</code>) &rarr; ingest.py determinística &rarr; analytics.db (SHA256 <code>" + sha_db + "</code>) &rarr; bateria unittest (11 testes) &rarr; este painel. Baseline travado em <code>tests/fixtures/baseline.json</code>.</p></section>")
+    html.append("<footer><h2>Auditoria</h2>")
+    html.append("<p>Dataset SHA256: <code>" + sha_ds + "</code></p>")
+    htmlsignificant = "<p>Banco SHA256: <code>" + sha_db + "</code></p>"
+    html.append(htmlsignificant)
+    html.append("<p>Commit: <code>" + commit + "</code> &middot; Reproduzir: <code>uv run --no-project python scripts/ingest.py &amp;&amp; uv run --no-project python -m unittest tests.test_f1 &amp;&amp; uv run --no-project python painel/gerar_painel.py</code></p>")
+    html.append('<p class="noprint">Arquivo único, sem rede. Para imprimir use Ctrl+P.</p>')
+    html.append("</footer>")
+    html.append("</body>")
+    html.append("</html>")
     with open(os.path.join(PAINEL, "dashboard.html"), "w", encoding="utf-8", newline="") as fh:
-        fh.write(html)
+        fh.write("\n".join(html) + "\n")
     try:
         with open(RESULTADO, encoding="utf-8") as fh:
             res = json.load(fh)
@@ -225,8 +284,7 @@ __SVG3__
     with open(RESULTADO, "w", encoding="utf-8", newline="") as fh:
         json.dump(res, fh, indent=2, sort_keys=True)
         fh.write("\n")
-    print("painel ok: bateria=%d/%d baseline_ok=%s orfaos=%d tempo_geracao_s=%.1f" % (
-        n_ok, n_tot, ok_base, orf, time.time() - t0))
+    print("painel ok: bateria=%d/%d baseline_ok=%s orfaos=%d" % (n_ok, n_tot, ok_base, orf))
 
 
 if __name__ == "__main__":
