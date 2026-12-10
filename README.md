@@ -48,7 +48,20 @@ Fato: 13.054.652 linhas; dims: titulo 13.054.652, ano 153, tipo 11, genero 28; p
 
 ## Painel executivo
 
-`painel/dashboard.html`: arquivo único, sem rede. KPIs com rótulo e valor, 3 gráficos SVG com eixos e grade (décadas, tipos, gêneros), tabela de qualidade por teste, diagrama de linhagem e rodapé de auditoria. Gerar: `uv run --no-project python painel/gerar_painel.py`. Abrir o HTML no navegador; impressão via Ctrl+P.
+| KPI | Valor |
+|---|---|
+| Fato (títulos) | 13.054.652 |
+| Dimensões | titulo 13.054.652 · ano 153 · tipo 11 · genero 28 |
+| Ponte título–gênero | 20.322.435 |
+| Bateria | 11/11 |
+| Órfãos de FK | 0 |
+| SHA dataset (curto) | `65ef6978…fb4f` |
+
+![Top décadas](painel/svg/decadas.svg)
+![Top tipos](painel/svg/tipos.svg)
+![Matriz de qualidade](painel/svg/qualidade.svg)
+
+Gerar (regenera métricas, HTML e os 3 SVG a partir do banco): `uv run --no-project python painel/gerar_painel.py`. Abrir o relatório completo em [`painel/dashboard.html`](painel/dashboard.html) (arquivo único offline, sem rede); impressão via Ctrl+P.
 
 ## Linhagem e proveniência
 

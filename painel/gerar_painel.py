@@ -3,7 +3,8 @@
 
 Le: data/processed/analytics.db, tests/fixtures/baseline.json,
 resultado.json, data/processed/ingest_meta.json.
-Escreve: painel/metricas.json, painel/resumo.md, painel/dashboard.html
+Escreve: painel/metricas.json, painel/resumo.md, painel/dashboard.html,
+painel/svg/decadas.svg, painel/svg/tipos.svg, painel/svg/qualidade.svg.
 (arquivo unico, SVG inline, sem CDN/fontes externas).
 Nenhuma linha de dados e impressa; apenas totais e hashes.
 """
@@ -86,6 +87,24 @@ def barras(titulo, pares, unidade):
         s.append('<rect x="%d" y="%d" width="%d" height="18" rx="3" fill="#1f6feb"/>' % (x0, y - 9, w))
         s.append('<text x="%d" y="%d" font-size="12" fill="#111">%s</text>' % (x0 + w + 6, y + 4, pontos(val)))
         y += alt_linha
+    s.append("</svg>")
+    return "\n".join(s)
+
+
+def svg_qualidade(resultados):
+    n = len(resultados)
+    cols = 2
+    cw, chh, gap = 300, 56, 10
+    h = 46 + ((n + cols - 1) // cols) * (chh + gap) + 6
+    s = ['<svg viewBox="0 0 640 %d" role="img" aria-label="Matriz de qualidade por teste">' % h]
+    s.append('<text x="10" y="24" font-size="15" font-weight="bold" fill="#111">Matriz de qualidade por teste</text>')
+    for i, (nome, ok) in enumerate(resultados):
+        x = 10 + (i % cols) * (cw + gap)
+        y = 40 + (i // cols) * (chh + gap)
+        cor = "#1a7f37" if ok else "#cf222e"
+        s.append('<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="%s"/>' % (x, y, cw, chh, cor))
+        s.append('<text x="%d" y="%d" font-size="11" fill="#fff">%s</text>' % (x + 8, y + 22, nome))
+        s.append('<text x="%d" y="%d" font-size="11" font-weight="bold" fill="#fff">%s</text>' % (x + 8, y + 40, "PASSOU" if ok else "FALHOU"))
     s.append("</svg>")
     return "\n".join(s)
 
@@ -207,6 +226,13 @@ def main():
     svg2 = barras("Titulos por tipo (top 8)", [(str(t), n) for t, n in top_tip], "titulos")
     svg3 = barras("Titulos por genero (top 8)", [(str(g), n) for g, n in top_gen], "ocorrencias")
     tab = tabela_qualidade(resultados if resultados else [("bateria", n_ok == n_tot and n_tot > 0)])
+    svgq = svg_qualidade(resultados if resultados else [("bateria", n_ok == n_tot and n_tot > 0)])
+    svgdir = os.path.join(PAINEL, "svg")
+    os.makedirs(svgdir, exist_ok=True)
+    for nome, conteudo in (("decadas.svg", svg1), ("tipos.svg", svg2), ("qualidade.svg", svgq)):
+        standalone = conteudo.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+        with open(os.path.join(svgdir, nome), "w", encoding="utf-8", newline="") as fh:
+            fh.write('<?xml version="1.0" encoding="UTF-8"?>\n' + standalone + "\n")
     fluxo = fluxo_linhagem()
     html = []
     html.append("<!DOCTYPE html>")
