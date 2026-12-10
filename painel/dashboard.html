@@ -16,6 +16,7 @@ header.top p{margin:2px 0;font-size:0.9em;color:#c9d1d9}
 .card .sub{font-size:0.8em;color:#57606a}
 .cartao{border:1px solid #d0d7de;border-radius:10px;padding:14px;margin-top:20px}
 .cartao h2{font-size:1.05em;margin:0 0 8px 0}
+svg{max-width:100%;height:auto}
 table{border-collapse:collapse;width:100%;font-size:0.9em}
 th,td{border:1px solid #d0d7de;padding:6px 10px;text-align:left}
 th{background:#f6f8fa}
@@ -28,7 +29,7 @@ footer code{font-size:0.95em}
 <header class="top">
 <h1>DE-16 F1 — Painel executivo</h1>
 <p>Star schema sobre snapshot IMDb title.basics &middot; gerado por scripts/gerar_painel.py</p>
-<p>Data: 2026-12-10 &middot; Commit: a029026 &middot; Bateria: 11/11</p>
+<p>Data: 2026-12-10 &middot; Commit: 8424a6b &middot; Bateria: 11/11</p>
 </header>
 <div class="kpis">
 <div class="card"><div class="rotulo">Fato</div><div class="valor">13.054.652</div><div class="sub">titulos distintos</div></div>
@@ -38,19 +39,20 @@ footer code{font-size:0.95em}
 <div class="card"><div class="rotulo">Orfaos FK</div><div class="valor">0</div><div class="sub">esperado zero</div></div>
 <div class="card"><div class="rotulo">SHA dataset</div><div class="valor">65ef6978a1e7&hellip;</div><div class="sub">ver rodapé para o completo</div></div>
 </div>
-<section class="cartao"><h2>Top décadas por títulos</h2><svg viewBox="0 0 640 242" role="img" aria-label="Titulos por decada">
-<text x="10" y="24" font-size="15" font-weight="bold" fill="#111">Titulos por decada</text>
+<section class="cartao"><h2>Top décadas por títulos</h2><svg viewBox="0 0 640 242" width="640" height="242" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Titulos por decada">
+<text x="10" y="24" font-size="16" font-weight="bold" fill="#111">Titulos por decada</text>
+<text x="630" y="24" font-size="12" fill="#57606a" text-anchor="end">titulos</text>
 <text x="630" y="24" font-size="11" fill="#57606a" text-anchor="end">titulos</text>
-<line x1="170" y1="36" x2="170" y2="220" stroke="#d0d7de"/>
-<text x="170" y="234" font-size="10" fill="#57606a" text-anchor="middle">0</text>
-<line x1="281" y1="36" x2="281" y2="220" stroke="#d0d7de"/>
-<text x="281" y="234" font-size="10" fill="#57606a" text-anchor="middle">1,0M</text>
-<line x1="392" y1="36" x2="392" y2="220" stroke="#d0d7de"/>
-<text x="392" y="234" font-size="10" fill="#57606a" text-anchor="middle">2,0M</text>
-<line x1="503" y1="36" x2="503" y2="220" stroke="#d0d7de"/>
-<text x="503" y="234" font-size="10" fill="#57606a" text-anchor="middle">3,0M</text>
-<line x1="615" y1="36" x2="615" y2="220" stroke="#d0d7de"/>
-<text x="615" y="234" font-size="10" fill="#57606a" text-anchor="middle">4,0M</text>
+<line x1="170" y1="38" x2="170" y2="218" stroke="#d0d7de"/>
+<text x="170" y="234" font-size="12" fill="#57606a" text-anchor="middle">0</text>
+<line x1="281" y1="38" x2="281" y2="218" stroke="#d0d7de"/>
+<text x="281" y="234" font-size="12" fill="#57606a" text-anchor="middle">1,0M</text>
+<line x1="392" y1="38" x2="392" y2="218" stroke="#d0d7de"/>
+<text x="392" y="234" font-size="12" fill="#57606a" text-anchor="middle">2,0M</text>
+<line x1="503" y1="38" x2="503" y2="218" stroke="#d0d7de"/>
+<text x="503" y="234" font-size="12" fill="#57606a" text-anchor="middle">3,0M</text>
+<line x1="615" y1="38" x2="615" y2="218" stroke="#d0d7de"/>
+<text x="615" y="234" font-size="12" fill="#57606a" text-anchor="middle">4,0M</text>
 <text x="160" y="56" font-size="12" fill="#111" text-anchor="end">2010</text>
 <rect x="170" y="43" width="445" height="18" rx="3" fill="#1f6feb"/>
 <text x="621" y="56" font-size="12" fill="#111">4.011.265</text>
@@ -67,19 +69,20 @@ footer code{font-size:0.95em}
 <rect x="170" y="179" width="57" height="18" rx="3" fill="#1f6feb"/>
 <text x="233" y="192" font-size="12" fill="#111">522.605</text>
 </svg></section>
-<section class="cartao"><h2>Top tipos por títulos</h2><svg viewBox="0 0 640 344" role="img" aria-label="Titulos por tipo (top 8)">
-<text x="10" y="24" font-size="15" font-weight="bold" fill="#111">Titulos por tipo (top 8)</text>
+<section class="cartao"><h2>Top tipos por títulos</h2><svg viewBox="0 0 640 344" width="640" height="344" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Titulos por tipo (top 8)">
+<text x="10" y="24" font-size="16" font-weight="bold" fill="#111">Titulos por tipo (top 8)</text>
+<text x="630" y="24" font-size="12" fill="#57606a" text-anchor="end">titulos</text>
 <text x="630" y="24" font-size="11" fill="#57606a" text-anchor="end">titulos</text>
-<line x1="170" y1="36" x2="170" y2="322" stroke="#d0d7de"/>
-<text x="170" y="336" font-size="10" fill="#57606a" text-anchor="middle">0</text>
-<line x1="281" y1="36" x2="281" y2="322" stroke="#d0d7de"/>
-<text x="281" y="336" font-size="10" fill="#57606a" text-anchor="middle">2,5M</text>
-<line x1="392" y1="36" x2="392" y2="322" stroke="#d0d7de"/>
-<text x="392" y="336" font-size="10" fill="#57606a" text-anchor="middle">5,1M</text>
-<line x1="503" y1="36" x2="503" y2="322" stroke="#d0d7de"/>
-<text x="503" y="336" font-size="10" fill="#57606a" text-anchor="middle">7,6M</text>
-<line x1="615" y1="36" x2="615" y2="322" stroke="#d0d7de"/>
-<text x="615" y="336" font-size="10" fill="#57606a" text-anchor="middle">10,1M</text>
+<line x1="170" y1="38" x2="170" y2="320" stroke="#d0d7de"/>
+<text x="170" y="336" font-size="12" fill="#57606a" text-anchor="middle">0</text>
+<line x1="281" y1="38" x2="281" y2="320" stroke="#d0d7de"/>
+<text x="281" y="336" font-size="12" fill="#57606a" text-anchor="middle">2,5M</text>
+<line x1="392" y1="38" x2="392" y2="320" stroke="#d0d7de"/>
+<text x="392" y="336" font-size="12" fill="#57606a" text-anchor="middle">5,1M</text>
+<line x1="503" y1="38" x2="503" y2="320" stroke="#d0d7de"/>
+<text x="503" y="336" font-size="12" fill="#57606a" text-anchor="middle">7,6M</text>
+<line x1="615" y1="38" x2="615" y2="320" stroke="#d0d7de"/>
+<text x="615" y="336" font-size="12" fill="#57606a" text-anchor="middle">10,1M</text>
 <text x="160" y="56" font-size="12" fill="#111" text-anchor="end">tvEpisode</text>
 <rect x="170" y="43" width="445" height="18" rx="3" fill="#1f6feb"/>
 <text x="621" y="56" font-size="12" fill="#111">10.112.766</text>
@@ -105,19 +108,20 @@ footer code{font-size:0.95em}
 <rect x="170" y="281" width="3" height="18" rx="3" fill="#1f6feb"/>
 <text x="179" y="294" font-size="12" fill="#111">63.504</text>
 </svg></section>
-<section class="cartao"><h2>Top gêneros por ocorrências</h2><svg viewBox="0 0 640 344" role="img" aria-label="Titulos por genero (top 8)">
-<text x="10" y="24" font-size="15" font-weight="bold" fill="#111">Titulos por genero (top 8)</text>
+<section class="cartao"><h2>Top gêneros por ocorrências</h2><svg viewBox="0 0 640 344" width="640" height="344" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Titulos por genero (top 8)">
+<text x="10" y="24" font-size="16" font-weight="bold" fill="#111">Titulos por genero (top 8)</text>
+<text x="630" y="24" font-size="12" fill="#57606a" text-anchor="end">ocorrencias</text>
 <text x="630" y="24" font-size="11" fill="#57606a" text-anchor="end">ocorrencias</text>
-<line x1="170" y1="36" x2="170" y2="322" stroke="#d0d7de"/>
-<text x="170" y="336" font-size="10" fill="#57606a" text-anchor="middle">0</text>
-<line x1="281" y1="36" x2="281" y2="322" stroke="#d0d7de"/>
-<text x="281" y="336" font-size="10" fill="#57606a" text-anchor="middle">904k</text>
-<line x1="392" y1="36" x2="392" y2="322" stroke="#d0d7de"/>
-<text x="392" y="336" font-size="10" fill="#57606a" text-anchor="middle">1,8M</text>
-<line x1="503" y1="36" x2="503" y2="322" stroke="#d0d7de"/>
-<text x="503" y="336" font-size="10" fill="#57606a" text-anchor="middle">2,7M</text>
-<line x1="615" y1="36" x2="615" y2="322" stroke="#d0d7de"/>
-<text x="615" y="336" font-size="10" fill="#57606a" text-anchor="middle">3,6M</text>
+<line x1="170" y1="38" x2="170" y2="320" stroke="#d0d7de"/>
+<text x="170" y="336" font-size="12" fill="#57606a" text-anchor="middle">0</text>
+<line x1="281" y1="38" x2="281" y2="320" stroke="#d0d7de"/>
+<text x="281" y="336" font-size="12" fill="#57606a" text-anchor="middle">904k</text>
+<line x1="392" y1="38" x2="392" y2="320" stroke="#d0d7de"/>
+<text x="392" y="336" font-size="12" fill="#57606a" text-anchor="middle">1,8M</text>
+<line x1="503" y1="38" x2="503" y2="320" stroke="#d0d7de"/>
+<text x="503" y="336" font-size="12" fill="#57606a" text-anchor="middle">2,7M</text>
+<line x1="615" y1="38" x2="615" y2="320" stroke="#d0d7de"/>
+<text x="615" y="336" font-size="12" fill="#57606a" text-anchor="middle">3,6M</text>
 <text x="160" y="56" font-size="12" fill="#111" text-anchor="end">Drama</text>
 <rect x="170" y="43" width="445" height="18" rx="3" fill="#1f6feb"/>
 <text x="621" y="56" font-size="12" fill="#111">3.616.110</text>
@@ -156,7 +160,7 @@ footer code{font-size:0.95em}
 <tr><td><code>test_10_fixture_nulos</code></td><td>NULL e ausencia de ponte tratados na fixture</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
 <tr><td><code>test_11_aspas_preservadas</code></td><td>Aspas em titulos preservadas verbatim</td><td style="color:#1a7f37;font-weight:bold">PASSOU</td></tr>
 </tbody></table></section>
-<section class="cartao"><h2>Linhagem e proveniência</h2><svg viewBox="0 0 640 96" role="img" aria-label="Fluxo de linhagem">
+<section class="cartao"><h2>Linhagem e proveniência</h2><svg viewBox="0 0 640 96" width="640" height="96" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Fluxo de linhagem">
 <rect x="10" y="14" width="108" height="68" rx="8" fill="#ddf4ff" stroke="#1f6feb"/>
 <text x="64" y="42" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">IMDb title.basics</text>
 <text x="64" y="62" font-size="10" text-anchor="middle" fill="#57606a">13,05M linhas</text>
@@ -185,7 +189,7 @@ footer code{font-size:0.95em}
 <footer><h2>Auditoria</h2>
 <p>Dataset SHA256: <code>65ef6978a1e7c06679ed38a255d624c8fc79e5116b575714dd02feba62431b4f</code></p>
 <p>Banco SHA256: <code>47ff24f4db59cfca3d16ceacb620ce0c1224763d01c5caee639a94806ac84df7</code></p>
-<p>Commit: <code>a029026</code> &middot; Reproduzir: <code>uv run --no-project python scripts/ingest.py &amp;&amp; uv run --no-project python -m unittest tests.test_f1 &amp;&amp; uv run --no-project python painel/gerar_painel.py</code></p>
+<p>Commit: <code>8424a6b</code> &middot; Reproduzir: <code>uv run --no-project python scripts/ingest.py &amp;&amp; uv run --no-project python -m unittest tests.test_f1 &amp;&amp; uv run --no-project python painel/gerar_painel.py</code></p>
 <p class="noprint">Arquivo único, sem rede. Para imprimir use Ctrl+P.</p>
 </footer>
 </body>

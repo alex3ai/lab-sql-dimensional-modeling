@@ -1,37 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 448" role="img" aria-label="Matriz de qualidade por teste">
-<text x="10" y="24" font-size="15" font-weight="bold" fill="#111">Matriz de qualidade por teste</text>
-<rect x="10" y="40" width="300" height="56" rx="6" fill="#1a7f37"/>
-<text x="18" y="62" font-size="11" fill="#fff">test_01_row_count_fact</text>
-<text x="18" y="80" font-size="11" font-weight="bold" fill="#fff">PASSOU</text>
-<rect x="320" y="40" width="300" height="56" rx="6" fill="#1a7f37"/>
-<text x="328" y="62" font-size="11" fill="#fff">test_02_dim_counts</text>
-<text x="328" y="80" font-size="11" font-weight="bold" fill="#fff">PASSOU</text>
-<rect x="10" y="106" width="300" height="56" rx="6" fill="#1a7f37"/>
-<text x="18" y="128" font-size="11" fill="#fff">test_03_pk_unicidade</text>
-<text x="18" y="146" font-size="11" font-weight="bold" fill="#fff">PASSOU</text>
-<rect x="320" y="106" width="300" height="56" rx="6" fill="#1a7f37"/>
-<text x="328" y="128" font-size="11" fill="#fff">test_04_not_null</text>
-<text x="328" y="146" font-size="11" font-weight="bold" fill="#fff">PASSOU</text>
-<rect x="10" y="172" width="300" height="56" rx="6" fill="#1a7f37"/>
-<text x="18" y="194" font-size="11" fill="#fff">test_05_fk_integridade</text>
-<text x="18" y="212" font-size="11" font-weight="bold" fill="#fff">PASSOU</text>
-<rect x="320" y="172" width="300" height="56" rx="6" fill="#1a7f37"/>
-<text x="328" y="194" font-size="11" fill="#fff">test_06_reconciliacao_baseline</text>
-<text x="328" y="212" font-size="11" font-weight="bold" fill="#fff">PASSOU</text>
-<rect x="10" y="238" width="300" height="56" rx="6" fill="#1a7f37"/>
-<text x="18" y="260" font-size="11" fill="#fff">test_07_schema_change_negativo</text>
-<text x="18" y="278" font-size="11" font-weight="bold" fill="#fff">PASSOU</text>
-<rect x="320" y="238" width="300" height="56" rx="6" fill="#1a7f37"/>
-<text x="328" y="260" font-size="11" fill="#fff">test_08_determinismo</text>
-<text x="328" y="278" font-size="11" font-weight="bold" fill="#fff">PASSOU</text>
-<rect x="10" y="304" width="300" height="56" rx="6" fill="#1a7f37"/>
-<text x="18" y="326" font-size="11" fill="#fff">test_09_fixture_ponte</text>
-<text x="18" y="344" font-size="11" font-weight="bold" fill="#fff">PASSOU</text>
-<rect x="320" y="304" width="300" height="56" rx="6" fill="#1a7f37"/>
-<text x="328" y="326" font-size="11" fill="#fff">test_10_fixture_nulos</text>
-<text x="328" y="344" font-size="11" font-weight="bold" fill="#fff">PASSOU</text>
-<rect x="10" y="370" width="300" height="56" rx="6" fill="#1a7f37"/>
-<text x="18" y="392" font-size="11" fill="#fff">test_11_aspas_preservadas</text>
-<text x="18" y="410" font-size="11" font-weight="bold" fill="#fff">PASSOU</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 436" width="640" height="436" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Matriz de qualidade por teste">
+<text x="10" y="24" font-size="16" font-weight="bold" fill="#111">Qualidade por teste</text>
+<rect x="10" y="66" width="470" height="30" fill="#0d1117"/>
+<rect x="480" y="66" width="150" height="30" fill="#0d1117"/>
+<text x="18" y="86" font-size="13" font-weight="bold" fill="#fff">Teste</text>
+<text x="488" y="86" font-size="13" font-weight="bold" fill="#fff">Resultado</text>
+<rect x="10" y="96" width="470" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="480" y="96" width="150" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<text x="18" y="116" font-size="13" fill="#111">test_01_row_count_fact</text>
+<text x="488" y="116" font-size="13" font-weight="bold" fill="#1a7f37">PASSOU</text>
+<rect x="10" y="126" width="470" height="30" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="480" y="126" width="150" height="30" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="18" y="146" font-size="13" fill="#111">test_02_dim_counts</text>
+<text x="488" y="146" font-size="13" font-weight="bold" fill="#1a7f37">PASSOU</text>
+<rect x="10" y="156" width="470" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="480" y="156" width="150" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<text x="18" y="176" font-size="13" fill="#111">test_03_pk_unicidade</text>
+<text x="488" y="176" font-size="13" font-weight="bold" fill="#1a7f37">PASSOU</text>
+<rect x="10" y="186" width="470" height="30" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="480" y="186" width="150" height="30" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="18" y="206" font-size="13" fill="#111">test_04_not_null</text>
+<text x="488" y="206" font-size="13" font-weight="bold" fill="#1a7f37">PASSOU</text>
+<rect x="10" y="216" width="470" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="480" y="216" width="150" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<text x="18" y="236" font-size="13" fill="#111">test_05_fk_integridade</text>
+<text x="488" y="236" font-size="13" font-weight="bold" fill="#1a7f37">PASSOU</text>
+<rect x="10" y="246" width="470" height="30" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="480" y="246" width="150" height="30" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="18" y="266" font-size="13" fill="#111">test_06_reconciliacao_baseline</text>
+<text x="488" y="266" font-size="13" font-weight="bold" fill="#1a7f37">PASSOU</text>
+<rect x="10" y="276" width="470" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="480" y="276" width="150" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<text x="18" y="296" font-size="13" fill="#111">test_07_schema_change_negativo</text>
+<text x="488" y="296" font-size="13" font-weight="bold" fill="#1a7f37">PASSOU</text>
+<rect x="10" y="306" width="470" height="30" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="480" y="306" width="150" height="30" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="18" y="326" font-size="13" fill="#111">test_08_determinismo</text>
+<text x="488" y="326" font-size="13" font-weight="bold" fill="#1a7f37">PASSOU</text>
+<rect x="10" y="336" width="470" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="480" y="336" width="150" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<text x="18" y="356" font-size="13" fill="#111">test_09_fixture_ponte</text>
+<text x="488" y="356" font-size="13" font-weight="bold" fill="#1a7f37">PASSOU</text>
+<rect x="10" y="366" width="470" height="30" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="480" y="366" width="150" height="30" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="18" y="386" font-size="13" fill="#111">test_10_fixture_nulos</text>
+<text x="488" y="386" font-size="13" font-weight="bold" fill="#1a7f37">PASSOU</text>
+<rect x="10" y="396" width="470" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="480" y="396" width="150" height="30" fill="#ffffff" stroke="#d0d7de"/>
+<text x="18" y="416" font-size="13" fill="#111">test_11_aspas_preservadas</text>
+<text x="488" y="416" font-size="13" font-weight="bold" fill="#1a7f37">PASSOU</text>
 </svg>

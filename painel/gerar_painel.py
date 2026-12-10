@@ -71,15 +71,16 @@ def barras(titulo, pares, unidade):
     x0, x1 = 170, 615
     h = 46 + len(pares) * alt_linha + 26
     mx = max((v for _, v in pares), default=0) or 1
-    s = ['<svg viewBox="0 0 640 %d" role="img" aria-label="%s">' % (h, titulo)]
-    s.append('<text x="10" y="24" font-size="15" font-weight="bold" fill="#111">%s</text>' % titulo)
+    s = ['<svg viewBox="0 0 640 %d" width="640" height="%d" font-family="system-ui,Arial,sans-serif" role="img" aria-label="%s">' % (h, h, titulo)]
+    s.append('<text x="10" y="24" font-size="16" font-weight="bold" fill="#111">%s</text>' % titulo)
+    s.append('<text x="630" y="24" font-size="12" fill="#57606a" text-anchor="end">%s</text>' % unidade)
     s.append('<text x="630" y="24" font-size="11" fill="#57606a" text-anchor="end">%s</text>' % unidade)
     for i in range(5):
         f = i / 4.0
         x = x0 + f * (x1 - x0)
         v = mx * f
-        s.append('<line x1="%d" y1="36" x2="%d" y2="%d" stroke="#d0d7de"/>' % (x, x, h - 22))
-        s.append('<text x="%d" y="%d" font-size="10" fill="#57606a" text-anchor="middle">%s</text>' % (x, h - 8, compacto(int(v))))
+        s.append('<line x1="%d" y1="38" x2="%d" y2="%d" stroke="#d0d7de"/>' % (x, x, h - 24))
+        s.append('<text x="%d" y="%d" font-size="12" fill="#57606a" text-anchor="middle">%s</text>' % (x, h - 8, compacto(int(v))))
     y = 52
     for rot, val in pares:
         w = max(3, int(val / mx * (x1 - x0)))
@@ -93,18 +94,25 @@ def barras(titulo, pares, unidade):
 
 def svg_qualidade(resultados):
     n = len(resultados)
-    cols = 2
-    cw, chh, gap = 300, 56, 10
-    h = 46 + ((n + cols - 1) // cols) * (chh + gap) + 6
-    s = ['<svg viewBox="0 0 640 %d" role="img" aria-label="Matriz de qualidade por teste">' % h]
-    s.append('<text x="10" y="24" font-size="15" font-weight="bold" fill="#111">Matriz de qualidade por teste</text>')
+    rh = 30
+    y0 = 66
+    h = y0 + rh + n * rh + 10
+    s = ['<svg viewBox="0 0 640 %d" width="640" height="%d" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Matriz de qualidade por teste">' % (h, h)]
+    s.append('<text x="10" y="24" font-size="16" font-weight="bold" fill="#111">Qualidade por teste</text>')
+    s.append('<rect x="10" y="%d" width="470" height="%d" fill="#0d1117"/>' % (y0, rh))
+    s.append('<rect x="480" y="%d" width="150" height="%d" fill="#0d1117"/>' % (y0, rh))
+    s.append('<text x="18" y="%d" font-size="13" font-weight="bold" fill="#fff">Teste</text>' % (y0 + 20))
+    s.append('<text x="488" y="%d" font-size="13" font-weight="bold" fill="#fff">Resultado</text>' % (y0 + 20))
+    y = y0 + rh
     for i, (nome, ok) in enumerate(resultados):
-        x = 10 + (i % cols) * (cw + gap)
-        y = 40 + (i // cols) * (chh + gap)
+        bg = "#f6f8fa" if i % 2 else "#ffffff"
         cor = "#1a7f37" if ok else "#cf222e"
-        s.append('<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="%s"/>' % (x, y, cw, chh, cor))
-        s.append('<text x="%d" y="%d" font-size="11" fill="#fff">%s</text>' % (x + 8, y + 22, nome))
-        s.append('<text x="%d" y="%d" font-size="11" font-weight="bold" fill="#fff">%s</text>' % (x + 8, y + 40, "PASSOU" if ok else "FALHOU"))
+        txt = "PASSOU" if ok else "FALHOU"
+        s.append('<rect x="10" y="%d" width="470" height="%d" fill="%s" stroke="#d0d7de"/>' % (y, rh, bg))
+        s.append('<rect x="480" y="%d" width="150" height="%d" fill="%s" stroke="#d0d7de"/>' % (y, rh, bg))
+        s.append('<text x="18" y="%d" font-size="13" fill="#111">%s</text>' % (y + 20, nome))
+        s.append('<text x="488" y="%d" font-size="13" font-weight="bold" fill="%s">%s</text>' % (y + 20, cor, txt))
+        y += rh
     s.append("</svg>")
     return "\n".join(s)
 
@@ -126,7 +134,7 @@ def fluxo_linhagem():
     n = len(boxes)
     bw, gap, x0 = 108, 14, 10
     h = 96
-    s = ['<svg viewBox="0 0 640 %d" role="img" aria-label="Fluxo de linhagem">' % h]
+    s = ['<svg viewBox="0 0 640 %d" width="640" height="%d" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Fluxo de linhagem">' % (h, h)]
     x = x0
     for i, (t, sub) in enumerate(boxes):
         s.append('<rect x="%d" y="14" width="%d" height="68" rx="8" fill="#ddf4ff" stroke="#1f6feb"/>' % (x, bw))
@@ -253,6 +261,7 @@ def main():
     html.append(".card .sub{font-size:0.8em;color:#57606a}")
     html.append(".cartao{border:1px solid #d0d7de;border-radius:10px;padding:14px;margin-top:20px}")
     html.append(".cartao h2{font-size:1.05em;margin:0 0 8px 0}")
+    html.append("svg{max-width:100%;height:auto}")
     html.append("table{border-collapse:collapse;width:100%;font-size:0.9em}")
     html.append("th,td{border:1px solid #d0d7de;padding:6px 10px;text-align:left}")
     html.append("th{background:#f6f8fa}")
