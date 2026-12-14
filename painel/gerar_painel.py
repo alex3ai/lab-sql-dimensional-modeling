@@ -26,16 +26,16 @@ RAW = os.path.join(BASE, "data", "raw", "title.basics.tsv.gz")
 
 PROPRIEDADES = {
     "test_01_row_count_fact": "Contagem da fato igual ao baseline travado",
-    "test_02_dim_counts": "Contagens das dimensoes conferem",
-    "test_03_pk_unicidade": "Chaves primarias unicas, sem duplicatas",
-    "test_04_not_null": "Campos obrigatorios sem NULL",
-    "test_05_fk_integridade": "Zero orfaos nas chaves estrangeiras",
+    "test_02_dim_counts": "Contagens das dimensões conferem",
+    "test_03_pk_unicidade": "Chaves primárias únicas, sem duplicatas",
+    "test_04_not_null": "Campos obrigatórios sem NULL",
+    "test_05_fk_integridade": "Zero órfãos nas chaves estrangeiras",
     "test_06_reconciliacao_baseline": "Agregados conferem com o baseline",
-    "test_07_schema_change_negativo": "Linha fora do schema e rejeitada",
-    "test_08_determinismo": "Reingestao produz os mesmos hashes",
-    "test_09_fixture_ponte": "Ponte e qtd_generos corretos na fixture",
-    "test_10_fixture_nulos": "NULL e ausencia de ponte tratados na fixture",
-    "test_11_aspas_preservadas": "Aspas em titulos preservadas verbatim",
+    "test_07_schema_change_negativo": "Linha fora do schema é rejeitada",
+    "test_08_determinismo": "Reingestão produz os mesmos hashes",
+    "test_09_fixture_ponte": "Ponte e qtd_gêneros corretos na fixture",
+    "test_10_fixture_nulos": "NULL e ausência de ponte tratados na fixture",
+    "test_11_aspas_preservadas": "Aspas em títulos preservadas verbatim",
 }
 
 
@@ -66,15 +66,15 @@ def sha_arquivo(caminho):
     return h.hexdigest()
 
 
-def barras(titulo, pares, unidade):
+def barras(titulo, pares, unidade, com_titulo=True):
     larg_total, alt_linha = 640, 34
     x0, x1 = 170, 615
     h = 46 + len(pares) * alt_linha + 26
     mx = max((v for _, v in pares), default=0) or 1
     s = ['<svg viewBox="0 0 640 %d" width="640" height="%d" font-family="system-ui,Arial,sans-serif" role="img" aria-label="%s">' % (h, h, titulo)]
-    s.append('<text x="10" y="24" font-size="16" font-weight="bold" fill="#111">%s</text>' % titulo)
+    if com_titulo:
+        s.append('<text x="10" y="24" font-size="16" font-weight="bold" fill="#111">%s</text>' % titulo)
     s.append('<text x="630" y="24" font-size="12" fill="#57606a" text-anchor="end">%s</text>' % unidade)
-    s.append('<text x="630" y="24" font-size="11" fill="#57606a" text-anchor="end">%s</text>' % unidade)
     for i in range(5):
         f = i / 4.0
         x = x0 + f * (x1 - x0)
@@ -129,7 +129,7 @@ def tabela_qualidade(resultados):
 
 
 def fluxo_linhagem():
-    boxes = [("IMDb title.basics", "13,05M linhas"), ("ingest.py", "deterministica"),
+    boxes = [("IMDb title.basics", "13,05M linhas"), ("ingest.py", "determinística"),
              ("analytics.db", "6 tabelas"), ("bateria", "11 testes"), ("painel.html", "offline")]
     n = len(boxes)
     bw, gap, x0 = 108, 14, 10
@@ -138,8 +138,8 @@ def fluxo_linhagem():
     x = x0
     for i, (t, sub) in enumerate(boxes):
         s.append('<rect x="%d" y="14" width="%d" height="68" rx="8" fill="#ddf4ff" stroke="#1f6feb"/>' % (x, bw))
-        s.append('<text x="%d" y="42" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">%s</text>' % (x + bw // 2, t))
-        s.append('<text x="%d" y="62" font-size="10" text-anchor="middle" fill="#57606a">%s</text>' % (x + bw // 2, sub))
+        s.append('<text x="%d" y="42" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">%s</text>' % (x + bw // 2, t))
+        s.append('<text x="%d" y="62" font-size="12" text-anchor="middle" fill="#57606a">%s</text>' % (x + bw // 2, sub))
         if i < n - 1:
             s.append('<line x1="%d" y1="48" x2="%d" y2="48" stroke="#1f6feb" stroke-width="2"/>' % (x + bw, x + bw + gap))
             s.append('<polygon points="%d,42 %d,48 %d,54" fill="#1f6feb"/>' % (x + bw + gap, x + bw + gap - 6, x + bw + gap))
@@ -218,21 +218,34 @@ def main():
     linhas = [
         "# Painel executivo — DE-16 F1",
         "",
-        "- Fato: **%s** titulos; dims: titulo %s | ano %s | tipo %s | genero %s; ponte %s." % (
+        "- Fato: **%s** títulos; dims: título %s | ano %s | tipo %s | gênero %s; ponte %s." % (
             pontos(fato), pontos(dims["dim_titulo"]), dims["dim_ano"], dims["dim_tipo"],
             dims["dim_genero"], pontos(dims["ponte_titulo_genero"])),
-        "- Bateria: **%d/%d** verdes; baseline confere: %s; orfaos FK: %d." % (
+        "- Bateria: **%d/%d** verdes; baseline confere: %s; órfãos FK: %d." % (
             n_ok, n_tot, "sim" if ok_base else "NAO", orf),
         "- Dataset SHA256: `%s`; banco SHA256: `%s`." % (sha_ds, sha_db),
-        "- Top decadas: " + ", ".join("%s (%s)" % (d, pontos(n)) for d, n in top_dec) + ".",
-        "- Sem ano: %s titulos (NULL esperado, documentado)." % pontos(sem_ano),
-        "- Gerado por scripts/gerar_painel.py; reproduzir com 1 comando (ver README).",
+        "- Top décadas: " + ", ".join("%s (%s)" % (d, pontos(n)) for d, n in top_dec) + ".",
+        "- Sem ano: %s títulos (NULL esperado, documentado)." % pontos(sem_ano),
+        "- Gerado por painel/gerar_painel.py; reproduzir com 1 comando (ver README).",
     ]
     with open(os.path.join(PAINEL, "resumo.md"), "w", encoding="utf-8", newline="") as fh:
         fh.write("\n".join(linhas) + "\n")
-    svg1 = barras("Titulos por decada", [(str(d), n) for d, n in top_dec], "titulos")
-    svg2 = barras("Titulos por tipo (top 8)", [(str(t), n) for t, n in top_tip], "titulos")
-    svg3 = barras("Titulos por genero (top 8)", [(str(g), n) for g, n in top_gen], "ocorrencias")
+    datados = fato - sem_ano
+    pct_dec1 = (top_dec[0][1] / datados * 100.0) if datados else 0.0
+    pct_tip1 = (top_tip[0][1] / fato * 100.0) if fato else 0.0
+    pct_gen1 = (top_gen[0][1] / dims["ponte_titulo_genero"] * 100.0) if dims["ponte_titulo_genero"] else 0.0
+    frase_dec = "A década de %s concentra %s dos títulos (%s de %s títulos datados)." % (
+        top_dec[0][0], ("%.1f%%" % pct_dec1).replace(".", ","), pontos(top_dec[0][1]), pontos(datados))
+    frase_tip = "O tipo %s representa %s do fato (%s de %s títulos)." % (
+        top_tip[0][0], ("%.1f%%" % pct_tip1).replace(".", ","), pontos(top_tip[0][1]), pontos(fato))
+    frase_gen = "O gênero %s responde por %s das associações título–gênero (%s ocorrências)." % (
+        top_gen[0][0], ("%.1f%%" % pct_gen1).replace(".", ","), pontos(top_gen[0][1]))
+    svg1 = barras("Títulos por década", [(str(d), n) for d, n in top_dec], "títulos", com_titulo=True)
+    svg2 = barras("Títulos por tipo (top 8)", [(str(t), n) for t, n in top_tip], "títulos", com_titulo=True)
+    svg3 = barras("Títulos por gênero (top 8)", [(str(g), n) for g, n in top_gen], "ocorrências", com_titulo=True)
+    svg1_inline = barras("Títulos por década", [(str(d), n) for d, n in top_dec], "títulos", com_titulo=False)
+    svg2_inline = barras("Títulos por tipo (top 8)", [(str(t), n) for t, n in top_tip], "títulos", com_titulo=False)
+    svg3_inline = barras("Títulos por gênero (top 8)", [(str(g), n) for g, n in top_gen], "ocorrências", com_titulo=False)
     tab = tabela_qualidade(resultados if resultados else [("bateria", n_ok == n_tot and n_tot > 0)])
     svgq = svg_qualidade(resultados if resultados else [("bateria", n_ok == n_tot and n_tot > 0)])
     svgdir = os.path.join(PAINEL, "svg")
@@ -273,22 +286,22 @@ def main():
     html.append("<body>")
     html.append("<header class=\"top\">")
     html.append("<h1>DE-16 F1 — Painel executivo</h1>")
-    html.append("<p>Star schema sobre snapshot IMDb title.basics &middot; gerado por scripts/gerar_painel.py</p>")
+    html.append("<p>Star schema sobre snapshot IMDb title.basics &middot; gerado por painel/gerar_painel.py</p>")
     html.append("<p>Data: " + time.strftime("%Y-%m-%d") + " &middot; Commit: " + commit + " &middot; Bateria: " + "%d/%d" % (n_ok, n_tot) + "</p>")
     html.append("</header>")
     html.append('<div class="kpis">')
     def card(rotulo, valor, sub):
         return '<div class="card"><div class="rotulo">' + rotulo + '</div><div class="valor">' + valor + '</div><div class="sub">' + sub + '</div></div>'
-    html.append(card("Fato", pontos(fato), "titulos distintos"))
-    html.append(card("Dimensoes", "4 + ponte", "titulo, ano, tipo, genero"))
-    html.append(card("Ponte genero", pontos(dims["ponte_titulo_genero"]), "associacoes titulo-genero"))
+    html.append(card("Fato", pontos(fato), "títulos distintos"))
+    html.append(card("Dimensões", "4 + ponte", "título, ano, tipo, gênero"))
+    html.append(card("Ponte gênero", pontos(dims["ponte_titulo_genero"]), "associações título–gênero"))
     html.append(card("Bateria", "%d/%d" % (n_ok, n_tot), "testes verdes"))
-    html.append(card("Orfaos FK", str(orf), "esperado zero"))
+    html.append(card("Órfãos FK", str(orf), "esperado zero"))
     html.append(card("SHA dataset", sha_ds[:12] + "&hellip;", "ver rodapé para o completo"))
     html.append("</div>")
-    html.append('<section class="cartao"><h2>Top décadas por títulos</h2>' + svg1 + "</section>")
-    html.append('<section class="cartao"><h2>Top tipos por títulos</h2>' + svg2 + "</section>")
-    html.append('<section class="cartao"><h2>Top gêneros por ocorrências</h2>' + svg3 + "</section>")
+    html.append('<section class="cartao"><h2>Top décadas por títulos</h2>' + svg1_inline + "<p>" + frase_dec + "</p></section>")
+    html.append('<section class="cartao"><h2>Top tipos por títulos</h2>' + svg2_inline + "<p>" + frase_tip + "</p></section>")
+    html.append('<section class="cartao"><h2>Top gêneros por ocorrências</h2>' + svg3_inline + "<p>" + frase_gen + "</p></section>")
     html.append('<section class="cartao"><h2>Qualidade por teste</h2>' + tab + "</section>")
     html.append('<section class="cartao"><h2>Linhagem e proveniência</h2>' + fluxo)
     html.append("<p>IMDb title.basics (SHA256 <code>" + sha_ds + "</code>) &rarr; ingest.py determinística &rarr; analytics.db (SHA256 <code>" + sha_db + "</code>) &rarr; bateria unittest (11 testes) &rarr; este painel. Baseline travado em <code>tests/fixtures/baseline.json</code>.</p></section>")
