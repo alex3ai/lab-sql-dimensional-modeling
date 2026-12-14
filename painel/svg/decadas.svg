@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 242" width="640" height="242" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Títulos por década">
+<rect x="0" y="0" width="640" height="242" fill="#ffffff"/>
 <text x="10" y="24" font-size="16" font-weight="bold" fill="#111">Títulos por década</text>
 <text x="630" y="24" font-size="12" fill="#57606a" text-anchor="end">títulos</text>
 <line x1="170" y1="38" x2="170" y2="218" stroke="#d0d7de"/>
@@ -14,7 +15,7 @@
 <text x="615" y="234" font-size="12" fill="#57606a" text-anchor="middle">4,0M</text>
 <text x="160" y="56" font-size="12" fill="#111" text-anchor="end">2010</text>
 <rect x="170" y="43" width="445" height="18" rx="3" fill="#1f6feb"/>
-<text x="621" y="56" font-size="12" fill="#111">4.011.265</text>
+<text x="609" y="56" font-size="12" fill="#fff" text-anchor="end">4.011.265</text>
 <text x="160" y="90" font-size="12" fill="#111" text-anchor="end">2020</text>
 <rect x="170" y="77" width="361" height="18" rx="3" fill="#1f6feb"/>
 <text x="537" y="90" font-size="12" fill="#111">3.259.376</text>

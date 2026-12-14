@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 344" width="640" height="344" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Títulos por tipo (top 8)">
+<rect x="0" y="0" width="640" height="344" fill="#ffffff"/>
 <text x="10" y="24" font-size="16" font-weight="bold" fill="#111">Títulos por tipo (top 8)</text>
 <text x="630" y="24" font-size="12" fill="#57606a" text-anchor="end">títulos</text>
 <line x1="170" y1="38" x2="170" y2="320" stroke="#d0d7de"/>
@@ -14,7 +15,7 @@
 <text x="615" y="336" font-size="12" fill="#57606a" text-anchor="middle">10,1M</text>
 <text x="160" y="56" font-size="12" fill="#111" text-anchor="end">tvEpisode</text>
 <rect x="170" y="43" width="445" height="18" rx="3" fill="#1f6feb"/>
-<text x="621" y="56" font-size="12" fill="#111">10.112.766</text>
+<text x="609" y="56" font-size="12" fill="#fff" text-anchor="end">10.112.766</text>
 <text x="160" y="90" font-size="12" fill="#111" text-anchor="end">short</text>
 <rect x="170" y="77" width="51" height="18" rx="3" fill="#1f6feb"/>
 <text x="227" y="90" font-size="12" fill="#111">1.174.508</text>

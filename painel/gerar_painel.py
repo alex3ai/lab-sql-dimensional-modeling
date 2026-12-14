@@ -72,6 +72,7 @@ def barras(titulo, pares, unidade, com_titulo=True):
     h = 46 + len(pares) * alt_linha + 26
     mx = max((v for _, v in pares), default=0) or 1
     s = ['<svg viewBox="0 0 640 %d" width="640" height="%d" font-family="system-ui,Arial,sans-serif" role="img" aria-label="%s">' % (h, h, titulo)]
+    s.append('<rect x="0" y="0" width="640" height="%d" fill="#ffffff"/>' % h)
     if com_titulo:
         s.append('<text x="10" y="24" font-size="16" font-weight="bold" fill="#111">%s</text>' % titulo)
     s.append('<text x="630" y="24" font-size="12" fill="#57606a" text-anchor="end">%s</text>' % unidade)
@@ -86,7 +87,11 @@ def barras(titulo, pares, unidade, com_titulo=True):
         w = max(3, int(val / mx * (x1 - x0)))
         s.append('<text x="160" y="%d" font-size="12" fill="#111" text-anchor="end">%s</text>' % (y + 4, rot))
         s.append('<rect x="%d" y="%d" width="%d" height="18" rx="3" fill="#1f6feb"/>' % (x0, y - 9, w))
-        s.append('<text x="%d" y="%d" font-size="12" fill="#111">%s</text>' % (x0 + w + 6, y + 4, pontos(val)))
+        rotulo = pontos(val)
+        if x0 + w + 6 + len(rotulo) * 7 > 636:
+            s.append('<text x="%d" y="%d" font-size="12" fill="#fff" text-anchor="end">%s</text>' % (x0 + w - 6, y + 4, rotulo))
+        else:
+            s.append('<text x="%d" y="%d" font-size="12" fill="#111">%s</text>' % (x0 + w + 6, y + 4, rotulo))
         y += alt_linha
     s.append("</svg>")
     return "\n".join(s)
@@ -98,6 +103,7 @@ def svg_qualidade(resultados):
     y0 = 66
     h = y0 + rh + n * rh + 10
     s = ['<svg viewBox="0 0 640 %d" width="640" height="%d" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Matriz de qualidade por teste">' % (h, h)]
+    s.append('<rect x="0" y="0" width="640" height="%d" fill="#ffffff"/>' % h)
     s.append('<text x="10" y="24" font-size="16" font-weight="bold" fill="#111">Qualidade por teste</text>')
     s.append('<rect x="10" y="%d" width="470" height="%d" fill="#0d1117"/>' % (y0, rh))
     s.append('<rect x="480" y="%d" width="150" height="%d" fill="#0d1117"/>' % (y0, rh))
@@ -135,6 +141,7 @@ def fluxo_linhagem():
     bw, gap, x0 = 108, 14, 10
     h = 96
     s = ['<svg viewBox="0 0 640 %d" width="640" height="%d" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Fluxo de linhagem">' % (h, h)]
+    s.append('<rect x="0" y="0" width="640" height="%d" fill="#ffffff"/>' % h)
     x = x0
     for i, (t, sub) in enumerate(boxes):
         s.append('<rect x="%d" y="14" width="%d" height="68" rx="8" fill="#ddf4ff" stroke="#1f6feb"/>' % (x, bw))

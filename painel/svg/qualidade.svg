@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 436" width="640" height="436" font-family="system-ui,Arial,sans-serif" role="img" aria-label="Matriz de qualidade por teste">
+<rect x="0" y="0" width="640" height="436" fill="#ffffff"/>
 <text x="10" y="24" font-size="16" font-weight="bold" fill="#111">Qualidade por teste</text>
 <rect x="10" y="66" width="470" height="30" fill="#0d1117"/>
 <rect x="480" y="66" width="150" height="30" fill="#0d1117"/>
