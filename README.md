@@ -36,9 +36,9 @@ Granularidade: uma linha por título (`tconst`). SCD Tipo 1 em todas as dimensõ
 ## Reprodução
 
 ```powershell
-uv run --no-project python scripts/ingest.py
-uv run --no-project python -m unittest tests.test_f1
-uv run --no-project python painel/gerar_painel.py
+uv run --no-project --python 3.12 python scripts/ingest.py
+uv run --no-project --python 3.12 python -m unittest tests.test_f1
+uv run --no-project --python 3.12 python painel/gerar_painel.py
 ```
 
 ## Verificação
@@ -93,7 +93,7 @@ Bateria `tests/test_f1.py` (stdlib `unittest`, `tests/fixtures/baseline.json` tr
 ![Títulos por tipo](painel/svg/tipos.svg)
 ![Qualidade por teste](painel/svg/qualidade.svg)
 
-Relatório completo em [`painel/dashboard.html`](painel/dashboard.html) (arquivo único offline, sem rede). Regenerar a partir do banco: `uv run --no-project python painel/gerar_painel.py`. Impressão via Ctrl+P.
+Relatório completo em [`painel/dashboard.html`](painel/dashboard.html) (arquivo único offline, sem rede). Regenerar a partir do banco: `uv run --no-project --python 3.12 python painel/gerar_painel.py`. Impressão via Ctrl+P.
 
 ## Linhagem
 
