@@ -1,129 +1,136 @@
-# Modelagem dimensional do IMDb (DE-16)
+# IMDb: modelagem dimensional e qualidade de dados
 
-Star schema sobre o snapshot público `title.basics` do IMDb, com 13.054.652 títulos, ingestão determinística byte-idêntica e bateria de 11 testes verdes. Status: **aceito em 2026-12-09** — ver tabela oficial no portfólio.
+Projeto DE-16 — pipeline analítico reproduzível que transforma o snapshot público `title.basics` em um modelo estrela SQLite, valida a carga e publica um painel executivo local.
 
-## Contexto e objetivo
+**Status:** aceito em 9 de dezembro de 2026. **Escopo:** estudo técnico em sandbox; não é serviço de produção.
 
-Exercício de analytics engineering com dados reais: transformar o TSV gzipado do IMDb em um modelo estrela consultável em SQLite, com verificação automatizada e painel executivo offline. Escopo restrito a sandbox e estudo; sem produção, sem PII, sem inferência.
+## Visão do projeto
 
-## Fonte de dados
+- **Entrada:** snapshot TSV compactado do IMDb Datasets.
+- **Modelo:** fato de títulos, dimensões de título, ano, tipo e gênero, e ponte multivalorada.
+- **Qualidade:** 11 testes automatizados, baseline versionado e verificação de chaves estrangeiras.
+- **Entrega:** banco SQLite e dashboard HTML autocontido, sem JavaScript, CDN ou chamadas de rede.
 
-| Item | Valor |
+## Fonte e integridade
+
+| Propriedade | Valor |
 |---|---|
-| URL | https://datasets.imdbws.com/title.basics.tsv.gz |
-| SHA256 | `65ef6978a1e7c06679ed38a255d624c8fc79e5116b575714dd02feba62431b4f` |
-| Linhas | 13.054.653 totais (1 cabeçalho + 13.054.652 registros) |
-| Licença | IMDb: uso pessoal e não comercial; termos no site do IMDb Datasets |
-| Coleta | 2026-12-09, download direto, sem espelho |
+| Dataset | [`title.basics.tsv.gz`](https://datasets.imdbws.com/title.basics.tsv.gz) |
+| Coletado | 9 de dezembro de 2026, download direto |
+| Conteúdo | 13.054.652 registros + 1 cabeçalho |
+| SHA-256 do arquivo compactado | `65ef6978a1e7c06679ed38a255d624c8fc79e5116b575714dd02feba62431b4f` |
+| Tamanho do arquivo | 231.892.762 bytes |
+| Uso dos dados | Pessoal e não comercial, sujeito aos termos do IMDb Datasets |
+
+O arquivo de origem não é versionado no Git. Para reproduzir a ingestão, baixe-o da fonte oficial e coloque-o em `data/raw/title.basics.tsv.gz`. O hash esperado e os detalhes da coleta estão em [`SOURCES.md`](SOURCES.md).
 
 ## Modelo dimensional
 
-| Tabela | Papel | Chave |
+Granularidade: uma linha por título (`tconst`) na tabela fato.
+
+| Tabela | Função | Chave |
 |---|---|---|
-| `fato_titulo` | Fato, uma linha por título | `tconst` |
-| `dim_titulo` | Atributos do título | `tconst` |
+| `fato_titulo` | Ano, tipo, duração e quantidade de gêneros por título | `tconst` |
+| `dim_titulo` | Identificadores e atributos do título | `tconst` |
 | `dim_ano` | Ano e década de lançamento | `ano` |
-| `dim_tipo` | Tipo (`movie`, `tvEpisode`, …) | `tipo` |
-| `dim_genero` | Gênero | `genero` |
-| `ponte_titulo_genero` | Ponte título–gênero (multivalorado) | (`tconst`, `genero`) |
+| `dim_tipo` | Tipo IMDb, como `movie` e `tvEpisode` | `tipo` |
+| `dim_genero` | Catálogo de gêneros | `genero` |
+| `ponte_titulo_genero` | Associa títulos a múltiplos gêneros | (`tconst`, `genero`) |
 
-Granularidade: uma linha por título (`tconst`). SCD Tipo 1 em todas as dimensões: a fonte é um snapshot sem histórico versionado, de modo que manter vigência seria fabricar dado; cada reexecução recria o snapshot de forma idêntica. Detalhes em `models/dicionario.md` e `models/linhagem.md`.
-
-## Pipeline
-
-`scripts/ingest.py` (stdlib): leitura streaming com `newline=""`, validação de schema por linha, 2 passes (dimensões antes da fato, chaves estrangeiras sempre ligadas), hash via `sys.executable` (`scripts/hash_db.py`), inserção em lotes e commit único. A reingestão do mesmo arquivo produz bytes idênticos (SHA256 igual, 2.975.223.808 bytes).
-
-## Reprodução
-
-```powershell
-uv run --no-project --python 3.12 python scripts/ingest.py
-uv run --no-project --python 3.12 python -m unittest tests.test_f1
-uv run --no-project --python 3.12 python painel/gerar_painel.py
-```
-
-## Verificação
-
-Bateria `tests/test_f1.py` (stdlib `unittest`, `tests/fixtures/baseline.json` travado):
-
-| Teste | Propriedade provada |
-|---|---|
-| test_01_row_count_fact | Contagem da fato igual ao baseline |
-| test_02_dim_counts | Contagens das 5 tabelas conferem |
-| test_03_pk_unicidade | Chaves primárias únicas |
-| test_04_not_null | Campos obrigatórios preenchidos |
-| test_05_fk_integridade | Zero órfãos nas chaves estrangeiras |
-| test_06_reconciliacao_baseline | Agregados conferem com o baseline |
-| test_07_schema_change_negativo | Linha fora do schema é rejeitada |
-| test_08_determinismo | Duas ingestões, mesmos hashes |
-| test_09_fixture_ponte | Ponte e qtd_gêneros corretos |
-| test_10_fixture_nulos | `\N` vira NULL; sem ponte sem gênero |
-| test_11_aspas_preservadas | Aspas preservadas verbatim (`QUOTE_NONE`) |
+As dimensões usam SCD Tipo 1: a origem é um snapshot, sem versões históricas. Não há datas de vigência nem reconstrução de alterações que a fonte não fornece. O [dicionário](models/dicionario.md) e a [linhagem](models/linhagem.md) descrevem campos e regras.
 
 ## Resultados
 
-| Métrica | Valor |
+Os números abaixo são calculados pelo gerador do painel a partir do banco local.
+
+| Indicador | Resultado |
+|---|---:|
+| Títulos na fato | 13.054.652 |
+| Associações título–gênero | 20.322.435 |
+| Valores distintos: ano / tipo / gênero | 153 / 11 / 28 |
+| Títulos sem ano informado | 1.491.790 |
+| Órfãos nas chaves estrangeiras verificadas | 0 |
+| Testes aprovados | 11 de 11 |
+| SHA-256 do banco SQLite | `47ff24f4db59cfca3d16ceacb620ce0c1224763d01c5caee639a94806ac84df7` |
+
+As categorias de gênero são multivaloradas: um título pode gerar mais de uma associação. Por isso, a soma por gênero não representa títulos distintos.
+
+## Painel
+
+O [dashboard executivo](painel/dashboard.html) organiza indicadores, distribuições, verificações e proveniência em um único arquivo. O layout adapta-se a telas estreitas e à impressão em PDF.
+
+![Distribuição de títulos por década](painel/svg/decadas.svg)
+
+![Distribuição de títulos por tipo](painel/svg/tipos.svg)
+
+![Verificações automatizadas de qualidade](painel/svg/qualidade.svg)
+
+As imagens acima são SVGs independentes, gerados junto com o painel. Para reconstruir as saídas depois de preparar o banco, use o comando de geração na seção seguinte.
+
+## Reprodução
+
+Requisitos: Windows/PowerShell, `uv`, Python 3.12 e o arquivo-fonte no caminho indicado acima. Os comandos fixam Python 3.12 porque o Python 3.14 desta máquina é bloqueado pela política Enterprise/WDAC.
+
+```powershell
+# Recria data/processed/analytics.db a partir do arquivo local.
+uv run --no-project --python 3.12 python scripts/ingest.py
+
+# Executa a bateria determinística.
+uv run --no-project --python 3.12 python -m unittest tests.test_f1
+
+# Recalcula métricas e regenera o dashboard e os SVGs.
+uv run --no-project --python 3.12 python painel/gerar_painel.py
+```
+
+**Atenção:** a ingestão substitui `data/processed/analytics.db`. Faça cópia do banco local antes de executá-la se precisar preservar outra versão. Os diretórios `data/` são locais e não fazem parte do repositório.
+
+## Verificações
+
+A bateria usa `unittest` da biblioteca padrão e os valores esperados de [`tests/fixtures/baseline.json`](tests/fixtures/baseline.json).
+
+| Teste | Garantia verificada |
 |---|---|
-| Fato (`fato_titulo`) | 13.054.652 |
-| `dim_titulo` | 13.054.652 |
-| `dim_ano` | 153 |
-| `dim_tipo` | 11 |
-| `dim_genero` | 28 |
-| Ponte título–gênero | 20.322.435 |
-| Sem ano (`NULL`) | 1.491.790 |
-| Bateria | 11/11 |
-| Órfãos de FK | 0 |
-| SHA256 dataset | `65ef6978…fb4f` |
-| SHA256 banco | `47ff24f4…06ac` |
-| Top décadas | 2010 (4.011.265) · 2020 (3.259.376) · 2000 (1.717.862) |
-| Top tipos | tvEpisode (10.112.766) · short (1.174.508) · movie (763.174) |
-| Top gêneros | Drama (3.616.110) · Comedy (2.502.798) · Talk-Show (1.612.629) |
+| `test_01_row_count_fact` | Contagem da fato igual ao baseline |
+| `test_02_dim_counts` | Contagens das tabelas dimensionais |
+| `test_03_pk_unicidade` | Chaves primárias sem duplicatas |
+| `test_04_not_null` | Campos obrigatórios preenchidos |
+| `test_05_fk_integridade` | Integridade das referências |
+| `test_06_reconciliacao_baseline` | Agregados reconciliados com o baseline |
+| `test_07_schema_change_negativo` | Rejeição de linha fora do schema |
+| `test_08_determinismo` | Reingestões com hashes idênticos |
+| `test_09_fixture_ponte` | Relação título–gênero na fixture |
+| `test_10_fixture_nulos` | Conversão de `\N` para `NULL` e gênero ausente |
+| `test_11_aspas_preservadas` | Preservação de aspas no TSV |
 
-## Painel executivo
-
-| KPI | Valor |
-|---|---|
-| Fato (títulos) | 13.054.652 |
-| Dimensões | título 13.054.652 · ano 153 · tipo 11 · gênero 28 |
-| Ponte título–gênero | 20.322.435 |
-| Bateria | 11/11 |
-| Órfãos de FK | 0 |
-| SHA dataset (curto) | `65ef6978…fb4f` |
-
-![Títulos por década](painel/svg/decadas.svg)
-![Títulos por tipo](painel/svg/tipos.svg)
-![Qualidade por teste](painel/svg/qualidade.svg)
-
-Relatório completo em [`painel/dashboard.html`](painel/dashboard.html) (arquivo único offline, sem rede). Regenerar a partir do banco: `uv run --no-project --python 3.12 python painel/gerar_painel.py`. Impressão via Ctrl+P.
-
-## Linhagem
-
-`IMDb title.basics` → `ingest.py` (determinística) → `analytics.db` → bateria (11 testes) → painel. Baseline e hashes permitem detectar mudança de fonte ou regressão de ingestão.
+## Pipeline e estrutura
 
 ```mermaid
 flowchart LR
-    A[IMDb title basics] --> B[ingest py]
-    B --> C[analytics db]
-    C --> D[bateria 11 testes]
-    D --> E[painel html]
+    A["Snapshot IMDb"] --> B["Ingestão determinística"]
+    B --> C["Modelo estrela SQLite"]
+    C --> D["Testes e baseline"]
+    D --> E["Dashboard offline"]
 ```
 
-## Estrutura
+| Caminho | Conteúdo |
+|---|---|
+| `scripts/` | Ingestão e cálculo de hashes |
+| `models/` | Schema SQL, dicionário e linhagem |
+| `tests/` | Testes, fixtures e baseline |
+| `painel/` | Gerador, métricas e dashboard |
+| `data/` | Dataset e banco locais, ignorados pelo Git |
+| `SOURCES.md` | Proveniência e integridade do dataset |
 
-`docs/spec/modelagem.md` · `models/` (schema, dicionário, linhagem) · `scripts/` (ingest, hash, baseline) · `tests/` (bateria + fixtures + baseline travado) · `painel/` (gerador + saídas) · `data/` ignorado no git (raw + banco locais) · `SOURCES.md`, `resultado.json`, `progresso.log`.
+## Limitações e licenças
 
-## Limitações
+O snapshot é estático e não fornece histórico de alterações; não há SCD Tipo 2 nem garantia de cobertura universal. Os resultados descrevem apenas este arquivo-fonte e este modelo.
 
-Licença IMDb restrita a uso pessoal e não comercial. Snapshot estático: sem SCD-2, sem série histórica, sem cobertura universal. Análises valem para este recorte. Sem garantia de completude, certificação ou adequação a outros usos.
+**Código:** licença MIT; consulte [`LICENSE`](LICENSE). **Dados:** a licença do código não se estende ao IMDb. O uso do dataset permanece sujeito aos termos próprios do IMDb Datasets, incluindo a restrição de uso pessoal e não comercial. O arquivo de origem não é incluído neste repositório; consulte os termos atuais antes de qualquer redistribuição.
 
-## Histórico
+## Histórico publicado
 
-- F1 (2026-12-09): spec, modelo, ingestão determinística, bateria 11/11, baseline travado — `e16c5f9`.
-- F2.1 (2026-12-09): painel executivo offline — `026ca42`.
-- F2.2 (2026-12-09): README técnico — `00e2e9f`.
-- F2 rebuild (2026-12-09): dashboard executivo e README reescrito — `a029026`.
-- F2 SVG standalone (2026-12-10): exportação de SVG e tabela de KPIs — `8424a6b`.
-- F2 SVG legível (2026-12-10): dimensões explícitas e tabela de qualidade — `515ff7f`.
-
-## Licença
-
-MIT — ver `LICENSE`.
+| Commit | Alteração |
+|---|---|
+| `9cab6da` | README técnico e painel com rótulos corrigidos |
+| `7a31d74` | Comandos do README fixados em Python 3.12 |
+| `2530cf6` | Fundo branco dos SVGs e valores completos nas barras |
