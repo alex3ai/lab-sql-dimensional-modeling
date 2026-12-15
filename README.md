@@ -126,11 +126,3 @@ flowchart LR
 O snapshot é estático e não fornece histórico de alterações; não há SCD Tipo 2 nem garantia de cobertura universal. Os resultados descrevem apenas este arquivo-fonte e este modelo.
 
 **Código:** licença MIT; consulte [`LICENSE`](LICENSE). **Dados:** a licença do código não se estende ao IMDb. O uso do dataset permanece sujeito aos termos próprios do IMDb Datasets, incluindo a restrição de uso pessoal e não comercial. O arquivo de origem não é incluído neste repositório; consulte os termos atuais antes de qualquer redistribuição.
-
-## Histórico publicado
-
-| Commit | Alteração |
-|---|---|
-| `9cab6da` | README técnico e painel com rótulos corrigidos |
-| `7a31d74` | Comandos do README fixados em Python 3.12 |
-| `2530cf6` | Fundo branco dos SVGs e valores completos nas barras |
